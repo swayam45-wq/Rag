@@ -1,0 +1,947 @@
+{
+  "ragas": "0.4.4",
+  "dev_sha256": "d08213d009012719e9724698304ecb7356409a8ceff4ee367ef9acf2d48c1102",
+  "retrieval": {
+    "dense": {
+      "precision_at_5": 0.19,
+      "recall_at_5": 0.7,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-013": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-014": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-019": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-025": {
+          "precision": 0.4,
+          "recall": 0.5
+        },
+        "FL-026": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-029": {
+          "precision": 0.4,
+          "recall": 1.0
+        }
+      }
+    },
+    "fixed-bm25": {
+      "precision_at_5": 0.18,
+      "recall_at_5": 0.65,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-013": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-014": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-019": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-025": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-026": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-029": {
+          "precision": 0.6,
+          "recall": 1.0
+        }
+      }
+    },
+    "fixed-hybrid": {
+      "precision_at_5": 0.21,
+      "recall_at_5": 0.75,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-013": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-014": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-019": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-025": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-026": {
+          "precision": 0.4,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-029": {
+          "precision": 0.4,
+          "recall": 0.5
+        }
+      }
+    },
+    "fixed-rerank": {
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.75,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-013": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-014": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-019": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-025": {
+          "precision": 0.4,
+          "recall": 0.5
+        },
+        "FL-026": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-027": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-029": {
+          "precision": 0.4,
+          "recall": 1.0
+        }
+      }
+    },
+    "structured": {
+      "precision_at_5": 0.18,
+      "recall_at_5": 0.775,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-013": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-014": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-019": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-025": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-026": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-029": {
+          "precision": 0.4,
+          "recall": 1.0
+        }
+      }
+    },
+    "structured-bm25": {
+      "precision_at_5": 0.18,
+      "recall_at_5": 0.625,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-013": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-014": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-019": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-025": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-026": {
+          "precision": 0.4,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-029": {
+          "precision": 0.4,
+          "recall": 0.5
+        }
+      }
+    },
+    "structured-hybrid": {
+      "precision_at_5": 0.22,
+      "recall_at_5": 0.825,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-013": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-014": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-018": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-019": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-025": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-026": {
+          "precision": 0.4,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-029": {
+          "precision": 0.6,
+          "recall": 1.0
+        }
+      }
+    },
+    "structured-rerank": {
+      "precision_at_5": 0.19,
+      "recall_at_5": 0.775,
+      "scores": {
+        "FL-001": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-003": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-004": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-006": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-007": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-009": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-011": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-013": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-014": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-016": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-017": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-018": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-019": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-020": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-022": {
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        "FL-023": {
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "FL-025": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-026": {
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        "FL-027": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "FL-029": {
+          "precision": 0.2,
+          "recall": 0.5
+        }
+      }
+    }
+  },
+  "mode": "pilot",
+  "embedding": {
+    "model": "Xenova/bge-small-en-v1.5",
+    "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3"
+  },
+  "prompt_hash": "541d7b6f3e3f2b680ca352d92bffbdef78c0ec8836ba9bea95d23d853271a639",
+  "labels_sha256": "252ab2be518b16f5351eb7233f1be99ccc489e05e706f1fa9d7b28fb67f88f49",
+  "generation": {
+    "llama3:latest": {
+      "answerable": 2,
+      "answered": 2,
+      "unsupported": 5,
+      "unsupported_outcomes": {
+        "answered": 0,
+        "abstained": 3,
+        "withheld": 2,
+        "error": 0
+      },
+      "errors": 0,
+      "answered_only": {
+        "semantic_similarity": 0.787142,
+        "figure_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0
+      },
+      "results": [
+        {
+          "id": "NA-001",
+          "model": "llama3:latest",
+          "input_sha256": "b87293297fb6d912bcd19e645e41711acbd501026cd4d6a727af865683176224",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 895,
+            "output_tokens": 33
+          },
+          "raw": "claims",
+          "status": "withheld"
+        },
+        {
+          "id": "NA-002",
+          "model": "llama3:latest",
+          "input_sha256": "4a850ef424f2f893b7fca3d02edd243f221269f516963d7cf43e5f2ca7d2fc01",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 582,
+            "output_tokens": 6
+          },
+          "raw": "abstained",
+          "status": "abstained"
+        },
+        {
+          "id": "NA-003",
+          "model": "llama3:latest",
+          "input_sha256": "fb5781ef20bceab5c354ccc023a0078af7aabccf9d9927cf7bc1ebc9adf5eb88",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 783,
+            "output_tokens": 6
+          },
+          "raw": "abstained",
+          "status": "abstained"
+        },
+        {
+          "id": "NA-004",
+          "model": "llama3:latest",
+          "input_sha256": "d514a0d414980eab96c06097b98fd8abb860b0cbc84462bcaa9fec92cccb78a3",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 667,
+            "output_tokens": 6
+          },
+          "raw": "abstained",
+          "status": "abstained"
+        },
+        {
+          "id": "NA-005",
+          "model": "llama3:latest",
+          "input_sha256": "ae50fc163b0b2a6de3da72f607b9b6da16ec9ec438451abac6b646cbc05fab39",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 1616,
+            "output_tokens": 35
+          },
+          "raw": "claims",
+          "status": "withheld"
+        },
+        {
+          "id": "FL-001",
+          "model": "llama3:latest",
+          "input_sha256": "f15c59d7214d973313ac50fe08b917712977ac372ac3d07a4582ab49ab67708c",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 1136,
+            "output_tokens": 40
+          },
+          "raw": "claims",
+          "status": "answered",
+          "response": "In FY2022, 38% of Apple's net sales came through direct channels and 62% through intermediaries.",
+          "citations": [
+            "AAPL-2022#5"
+          ],
+          "corrected_ids": 0,
+          "figure_recall": 1.0,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "semantic_similarity": 0.749347
+        },
+        {
+          "id": "FL-016",
+          "model": "llama3:latest",
+          "input_sha256": "806df5442766334c4098f6ff8202a59a6b83bdbeccccc2f87ebcc98076d58263",
+          "origin": "phase-8",
+          "usage": {
+            "input_tokens": 1502,
+            "output_tokens": 41
+          },
+          "raw": "claims",
+          "status": "answered",
+          "response": "Graviton4 provides up to 30% better compute performance and 75% more memory bandwidth than Graviton3.",
+          "citations": [
+            "AMZN-2023#3"
+          ],
+          "corrected_ids": 0,
+          "figure_recall": 1.0,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "semantic_similarity": 0.824937
+        }
+      ]
+    },
+    "mistral:latest": {
+      "answerable": 2,
+      "answered": 2,
+      "unsupported": 5,
+      "unsupported_outcomes": {
+        "answered": 0,
+        "abstained": 2,
+        "withheld": 3,
+        "error": 0
+      },
+      "errors": 0,
+      "answered_only": {
+        "semantic_similarity": 0.694362,
+        "figure_recall": 0.75,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0
+      },
+      "results": [
+        {
+          "id": "NA-001",
+          "model": "mistral:latest",
+          "input_sha256": "b87293297fb6d912bcd19e645e41711acbd501026cd4d6a727af865683176224",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 1175,
+            "output_tokens": 40
+          },
+          "raw": "claims",
+          "status": "withheld"
+        },
+        {
+          "id": "NA-002",
+          "model": "mistral:latest",
+          "input_sha256": "4a850ef424f2f893b7fca3d02edd243f221269f516963d7cf43e5f2ca7d2fc01",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 694,
+            "output_tokens": 39
+          },
+          "raw": "claims",
+          "status": "withheld"
+        },
+        {
+          "id": "NA-003",
+          "model": "mistral:latest",
+          "input_sha256": "fb5781ef20bceab5c354ccc023a0078af7aabccf9d9927cf7bc1ebc9adf5eb88",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 918,
+            "output_tokens": 34
+          },
+          "raw": "claims",
+          "status": "withheld"
+        },
+        {
+          "id": "NA-004",
+          "model": "mistral:latest",
+          "input_sha256": "d514a0d414980eab96c06097b98fd8abb860b0cbc84462bcaa9fec92cccb78a3",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 770,
+            "output_tokens": 41
+          },
+          "raw": "claims",
+          "status": "abstained"
+        },
+        {
+          "id": "NA-005",
+          "model": "mistral:latest",
+          "input_sha256": "ae50fc163b0b2a6de3da72f607b9b6da16ec9ec438451abac6b646cbc05fab39",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 1902,
+            "output_tokens": 47
+          },
+          "raw": "claims",
+          "status": "abstained"
+        },
+        {
+          "id": "FL-001",
+          "model": "mistral:latest",
+          "input_sha256": "f15c59d7214d973313ac50fe08b917712977ac372ac3d07a4582ab49ab67708c",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 1309,
+            "output_tokens": 37
+          },
+          "raw": "claims",
+          "status": "answered",
+          "response": "38% of Apple's FY2022 net sales came through direct channels.",
+          "citations": [
+            "AAPL-2022#5"
+          ],
+          "corrected_ids": 0,
+          "figure_recall": 0.5,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "semantic_similarity": 0.706506
+        },
+        {
+          "id": "FL-016",
+          "model": "mistral:latest",
+          "input_sha256": "806df5442766334c4098f6ff8202a59a6b83bdbeccccc2f87ebcc98076d58263",
+          "origin": "phase-7",
+          "usage": {
+            "input_tokens": 1708,
+            "output_tokens": 70
+          },
+          "raw": "claims",
+          "status": "answered",
+          "response": "Graviton4 provides up to 30% better compute performance than Graviton3. Graviton4 provides 75% more memory bandwidth than Graviton3.",
+          "citations": [
+            "AMZN-2023#3"
+          ],
+          "corrected_ids": 0,
+          "figure_recall": 1.0,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "semantic_similarity": 0.682218
+        }
+      ]
+    }
+  }
+}

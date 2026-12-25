@@ -2,6 +2,37 @@
 
 FinLens answers questions about 15 financial filings and compares dense, keyword, hybrid and reranked search. The default path runs locally without API keys, hosted databases or paid inference.
 
+## Phase 8 · Offline Ragas evaluation
+
+Structured hybrid search recovered **82.5% of required evidence** on average across 20 development questions. The [evaluation report](eval/results/phase-8.md) compares all eight search configurations and shows where two local models gave different answers with the same citations.
+
+### Reproduce retrieval scores
+
+Run these commands from the repository root. The scorer uses Python 3.11 in a separate environment to keep the Ragas dependencies isolated from the app. The eight saved rankings are enough for this step. You can skip the PDF downloads, indexing and Ollama setup.
+
+~~~powershell
+py -3.11 -m venv .local\metrics-env
+.\.local\metrics-env\Scripts\python.exe -m pip install -r requirements-eval.txt
+.\.local\metrics-env\Scripts\python.exe -m finlens.ragas_eval --retrieval-only
+~~~
+
+### Compare local answers
+
+Complete the [Phase 6 setup](#phase-6--ask-a-question) first. Check that Ollama has both local models installed. The benchmark uses Mistral and Llama 3, with no hosted inference or API keys.
+
+~~~powershell
+ollama list
+# Only if missing (multi-GB download)
+ollama pull llama3:latest
+.\.venv\Scripts\python.exe -m finlens.benchmark
+.\.venv\Scripts\python.exe -m finlens.benchmark --export
+.\.local\metrics-env\Scripts\python.exe -m finlens.ragas_eval
+~~~
+
+The default pilot covers two answerable questions and five unsupported ones. Add `--full` to **both** benchmark commands to use all 20 development questions plus the five unsupported cases. This can take hours on CPU. Neither mode reads the held-out split.
+
+Collection reuses matching Phase 7 responses when available. Rerun collection to retry failures, then export again. Export verifies the answers and prepares local BGE embeddings. The scorer writes `.local/phase-8.json` by default. Use `--output` to save separate runs. The raw cache lives under `.local/benchmark/` and stays out of Git.
+
 ## Phase 7 · Verify claims before displaying them
 
 The [local DeBERTa verifier](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/tree/a150876415327c80daeff35ca6f68f5ed8cf5c24) uses checksum-pinned ONNX weights. Run the setup below once. Verification then runs locally for all three providers.
