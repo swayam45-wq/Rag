@@ -15,7 +15,7 @@ def compare(before, after):
             or len(right) != len(after["results"])):
         raise ValueError("Missing or duplicated question IDs")
 
-    names = [run["settings"]["collection"] for run in runs]
+    names = [f"{r['settings']['collection']} ({r['settings'].get('method', 'dense')})" for r in runs]
     lines = [
         f"## Retrieval comparison ({before['split']})", "",
         f"| Metric | {names[0]} | {names[1]} |", "| --- | ---: | ---: |",

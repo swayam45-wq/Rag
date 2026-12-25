@@ -1,6 +1,48 @@
 # FinLens
 
-FinLens compares retrieval methods over financial filings before introducing an answer model. Phase 2 measures dense retrieval on the fixed Phase 1 benchmark. Phase 3 changes how PDF pages become searchable passages. Both experiments run locally without API keys, hosted databases or paid inference.
+FinLens compares dense, keyword and hybrid search over 15 financial filings. Everything runs locally without API keys, hosted databases or paid inference.
+
+## Phase 4 · Hybrid retrieval
+
+The [six-run benchmark](eval/results/phase-4.md) uses the same 20 development questions across both passage types. Hybrid search reached **85% Hit@5** on both. Structured hybrid returned every required filing for **16/20** questions. Fixed-window hybrid had the highest first-page accuracy at **9/20**. Retrieving both sides of a comparison remains difficult.
+
+### Try a search
+
+After [setting up the PDFs](#reproduce-the-data), run the following in PowerShell. Existing Phase 2 and 3 indexes are reused. SQLite FTS5 comes with the tested Python installation.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured --method hybrid index
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured --method hybrid search "What does Alphabet say about TPUs in 2024?"
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured --method bm25 search "Graviton4"
+```
+
+- `--pipeline dense` selects the original fixed windows. `--pipeline structured` selects heading-aware passages. The legacy name `dense` here refers to Phase 2 chunking.
+- `--method dense`, `--method bm25` and `--method hybrid` select retrieval independently. Omitting both flags preserves the Phase 2 default.
+- Hybrid results include the contributing chunk ranks and fused score, followed by the source passage. An unmatched keyword rank contributes zero. Scores are only comparable within a method.
+
+### Mechanics
+
+SQLite FTS5 indexes the texts from Qdrant under the same integer chunk IDs. A detected heading is included once when absent from the start of the passage. Metadata, labels and filenames are excluded from keyword matching. The local database is cached beside each Qdrant index and rebuilt when the index completion marker changes.
+
+BM25 uses FTS5's default parameters (k1 = 1.2, b = 0.75). Text normalization handles English possessives, thousands separators and fiscal years such as FY2024. Queries use distinct literal terms joined with OR after removing common question words. Only matching chunks receive keyword ranks. A query with no lexical matches returns no BM25 hits.
+
+Hybrid search adds `1 / (60 + rank)` for each available one-based chunk rank. Both lists have equal weight. All cosine hits and all keyword matches participate. Fused ties use ascending chunk ID. The best chunk per document-page pair determines its page rank. No reranker or generation model is used.
+
+### Reproduce all six runs
+
+```powershell
+foreach ($pipeline in 'dense','structured') {
+    .\.venv\Scripts\python.exe -m finlens.baseline --pipeline $pipeline --method hybrid index
+    foreach ($method in 'dense','bm25','hybrid') {
+        .\.venv\Scripts\python.exe -m finlens.baseline --pipeline $pipeline --method $method evaluate
+    }
+}
+.\.venv\Scripts\python.exe -m finlens.compare .local/structured-dev.json .local/structured-hybrid-dev.json
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Reports go to `.local/` unless an explicit `--output` path is supplied. The original dense reports have no method suffix. The other runs use `-bm25-dev.json` or `-hybrid-dev.json`.
 
 ## Structure-aware retrieval
 
