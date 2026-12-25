@@ -1,6 +1,83 @@
 # FinLens
 
-FinLens compares dense, keyword and hybrid search over 15 financial filings. Everything runs locally without API keys, hosted databases or paid inference.
+FinLens answers questions about 15 financial filings and compares dense, keyword, hybrid and reranked search. The default path runs locally without API keys, hosted databases or paid inference.
+
+## Phase 7 · Verify claims before displaying them
+
+The [local DeBERTa verifier](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/tree/a150876415327c80daeff35ca6f68f5ed8cf5c24) uses checksum-pinned ONNX weights. Run the setup below once. Verification then runs locally for all three providers.
+
+The app checks the PDF checksum, reconstructs the passage from the cited page, checks named subjects, company coverage, fiscal years and numeric scales, then evaluates each claim against the passage using natural language inference. For product comparisons, a unique sentence containing the product codes and figures can be used to reduce distracting context. The entailment threshold of 0.75 is a heuristic, not a calibrated probability of factual correctness.
+
+The output distinguishes `answered`, `abstained` (the generator declined), `withheld` (a claim failed verification) and `error` (execution failed). A supported answer can still omit part of a question. Capitalization heuristics, unit conversions, table headings and paraphrases can cause mistakes.
+
+### Local hallucination checks
+
+```powershell
+.\.venv\Scripts\python.exe -m finlens.verify_eval --collect
+.\.venv\Scripts\python.exe -m finlens.verify_eval --retry
+.\.venv\Scripts\python.exe -m finlens.verify_eval
+```
+
+Collection uses local Ollama with five unsupported questions and two development controls. Only the question and retrieved sources enter the prompt. Retry regenerates missing or failed calls. Without flags the command replays cached responses, comparing the previous citation checks against the new verifier on identical outputs. Raw responses stay under the ignored `.local/verification/` directory. See the [saved regression results](eval/results/phase-7.json). The held-out set remains unused.
+
+In the saved local run, Mistral abstained on two unsupported questions and verification blocked the other three. Both answerable controls passed, although FL-001 returned only the direct-sales share and missed the indirect share. This is a development regression check, not an estimate of general accuracy. FL-016 required a retry following an Ollama upgrade. Its elapsed time was anomalous and should not be used for latency comparisons.
+
+## Phase 6 · Ask a question
+
+Set up the [PDF corpus](#reproduce-the-data) and [Ollama](https://ollama.com/download). The CLI uses the local Mistral model and the structured hybrid index. In PowerShell, run the following from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured --method hybrid index
+.\.venv\Scripts\python.exe -m finlens.verification
+ollama list
+# Only needed if mistral:latest is missing (a multi-GB download)
+ollama pull mistral:latest
+.\.venv\Scripts\python.exe -m finlens.ask "How did Graviton4 compare with Graviton3 on compute performance and memory bandwidth according to Amazon in 2023?"
+```
+
+With the index and model installed, queries work offline. Run Ollama on `127.0.0.1:11434`. Set `OLLAMA_MODEL` to choose another locally installed chat model that supports JSON schema output. Inference uses a 4,096-token context and requests model unloading after each answer to limit idle memory. CPU generation can take minutes.
+
+The CLI retrieves the winning passage from each of five distinct pages, then sends the question and passages to the selected model. It resolves each cited ID to the indexed passage, filename and one-based PDF page. The output includes a local PDF link. Empty claims and recognized statements of missing evidence produce an abstention. Unknown IDs or malformed answers are withheld as errors.
+
+The app checks literal numbers, percentages and alphanumeric product codes against the passage and fiscal year. If an existing ID fails this check, the app can correct it only when a product code and a non-year figure match exactly one other retrieved passage from the same company. The CLI flags the correction and JSON retains the model's original ID in `corrected_from`. Otherwise the answer is withheld. These checks can reject derived figures and do not establish semantic accuracy. Verify the wording, reporting period and units against the PDF.
+
+Add `--json` to include the retrieved passages, per-provider status, claims, token counts when available and elapsed generation time. Generation time excludes retrieval. The retrieval benchmark remains independent of generation.
+
+### Optional hosted models
+
+**For zero API charges, use the default local mode.** Hosted calls send the question and retrieved excerpts to the named provider and can cost money. They require both an explicit provider selection and `--allow-paid`. Keys alone do not enable them. No provider runs as an automatic fallback.
+
+| Provider selection | Required environment variables |
+| --- | --- |
+| `--provider claude` | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` |
+| `--provider gpt` | `OPENAI_API_KEY`, `OPENAI_MODEL` |
+| `--provider compare` | Both pairs |
+
+Choose models that support [Claude structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema) or [GPT structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs). Set credentials in the process environment. Comparison runs both adapters sequentially on the same retrieved input, instructions, schema and output budget. Results are labeled separately, including provider failures. Hosted adapters were tested with simulated responses only.
+
+## Phase 5 · Local cross-encoder reranking
+
+The [reranking benchmark](eval/results/phase-5.md) measures candidate coverage and compares the same 20 development questions before and after reranking. For structured passages, first-page accuracy rose from 35% to 45%, but complete evidence in the top five fell from 80% to 70%. For questions that need several sources, we recommend `--pipeline structured --method hybrid`. Reranking is opt-in. Existing CLI defaults are unchanged.
+
+After [setting up the corpus](#reproduce-the-data), run these commands from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured --method rerank index
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured --method rerank search "What does Alphabet say about TPUs in 2024?"
+foreach ($pipeline in 'dense','structured') {
+    .\.venv\Scripts\python.exe -m finlens.baseline --pipeline $pipeline --method rerank index
+    .\.venv\Scripts\python.exe -m finlens.baseline --pipeline $pipeline --method rerank evaluate
+}
+.\.venv\Scripts\python.exe -m finlens.compare eval/results/structured-hybrid-v1-dev.json .local/structured-rerank-dev.json
+```
+
+The first reranked run downloads and verifies a pinned [MiniLM-L6-v2 ONNX model](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a) and tokenizer under `.local/minilm/`. Existing Qdrant and BM25 indexes are reused. Subsequent runs work offline. The quantized model runs on CPU in batches of eight.
+
+The model sees the question paired with the winning passage from each of the first 50 distinct hybrid pages. Company and fiscal year come from the manifest. A detected section heading is prepended when missing. Pairs are limited to 512 tokens, truncating the passage side. Higher logits rank first. They are not probabilities. The search output includes each page's original hybrid rank.
+
+Evaluation stores the pre-reranking ranks of the required pages and checks whether all reference excerpts are present in the eligible passage texts. It excludes added headings and document labels from the excerpt check. The untouched tail preserves full-ranking MRR.
 
 ## Phase 4 · Hybrid retrieval
 

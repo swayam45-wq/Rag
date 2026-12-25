@@ -1,0 +1,1763 @@
+{
+  "split": "dev",
+  "split_sha256": "d08213d009012719e9724698304ecb7356409a8ceff4ee367ef9acf2d48c1102",
+  "settings": {
+    "model": "Xenova/bge-small-en-v1.5",
+    "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+    "files": {
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "onnx/model_quantized.onnx": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"
+    },
+    "pooling": "CLS",
+    "dimensions": 384,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "chunk_tokens": 256,
+    "overlap": 32,
+    "batch_size": 16,
+    "extraction": "PyMuPDF sorted text, whitespace collapsed, one page at a time",
+    "search": "Qdrant exact cosine + FTS5 BM25 + RRF",
+    "collection": "dense_v1",
+    "manifest_sha256": "811e03aec7dcde22d2eac6e6e89c9186422da17b03bcde651ab24cbb323bb6b6",
+    "method": "rerank",
+    "lexical": {
+      "format": "bm25-v1",
+      "sqlite": "3.50.4",
+      "tokenizer": "unicode61",
+      "k1": 1.2,
+      "b": 0.75,
+      "query_stopwords": [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "by",
+        "did",
+        "do",
+        "does",
+        "for",
+        "from",
+        "had",
+        "has",
+        "have",
+        "how",
+        "in",
+        "is",
+        "it",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "their",
+        "to",
+        "was",
+        "were",
+        "what",
+        "when",
+        "which",
+        "who",
+        "why",
+        "with"
+      ]
+    },
+    "rrf_k": 60,
+    "reranker": {
+      "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "files": {
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "onnx/model_quint8_avx2.onnx": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+      },
+      "candidate_pages": 50,
+      "batch_size": 8,
+      "max_tokens": 512,
+      "context": "company, fiscal year, section and winning passage",
+      "score": "raw logit, hybrid order breaks ties"
+    }
+  },
+  "packages": {
+    "pymupdf": "2.3",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.22.2",
+    "numpy": "2.5.5",
+    "qdrant-client": "1.21.0"
+  },
+  "index": {
+    "indexed_pages": 1582,
+    "empty_pages": [
+      [
+        "AMZN-2022",
+        88
+      ],
+      [
+        "AMZN-2023",
+        92
+      ],
+      [
+        "AMZN-2024",
+        91
+      ],
+      [
+        "MSFT-2023",
+        112
+      ],
+      [
+        "MSFT-2024",
+        115
+      ]
+    ],
+    "chunks": 5476
+  },
+  "overall": {
+    "questions": 20,
+    "hit_at_1": {
+      "count": 8,
+      "rate": 0.4
+    },
+    "hit_at_5": {
+      "count": 16,
+      "rate": 0.8
+    },
+    "all_at_5": {
+      "count": 14,
+      "rate": 0.7
+    },
+    "mrr": 0.581996
+  },
+  "all_quotes_at_5_count": 14,
+  "median_full_ranking_ms": 1850.99,
+  "by_category": {
+    "comparison": {
+      "questions": 4,
+      "hit_at_1": {
+        "count": 2,
+        "rate": 0.5
+      },
+      "hit_at_5": {
+        "count": 3,
+        "rate": 0.75
+      },
+      "all_at_5": {
+        "count": 1,
+        "rate": 0.25
+      },
+      "mrr": 0.666667
+    },
+    "factual": {
+      "questions": 5,
+      "hit_at_1": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "hit_at_5": {
+        "count": 5,
+        "rate": 1.0
+      },
+      "all_at_5": {
+        "count": 5,
+        "rate": 1.0
+      },
+      "mrr": 0.366667
+    },
+    "keyword": {
+      "questions": 4,
+      "hit_at_1": {
+        "count": 1,
+        "rate": 0.25
+      },
+      "hit_at_5": {
+        "count": 3,
+        "rate": 0.75
+      },
+      "all_at_5": {
+        "count": 3,
+        "rate": 0.75
+      },
+      "mrr": 0.5
+    },
+    "semantic": {
+      "questions": 4,
+      "hit_at_1": {
+        "count": 2,
+        "rate": 0.5
+      },
+      "hit_at_5": {
+        "count": 2,
+        "rate": 0.5
+      },
+      "all_at_5": {
+        "count": 2,
+        "rate": 0.5
+      },
+      "mrr": 0.534981
+    },
+    "table": {
+      "questions": 3,
+      "hit_at_1": {
+        "count": 3,
+        "rate": 1.0
+      },
+      "hit_at_5": {
+        "count": 3,
+        "rate": 1.0
+      },
+      "all_at_5": {
+        "count": 3,
+        "rate": 1.0
+      },
+      "mrr": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": "FL-001",
+      "category": "factual",
+      "question": "What proportion of Apple's FY2022 net sales came through direct channels versus intermediaries?",
+      "latency_ms": 1879.69,
+      "quoted_groups_at_5": [
+        "AAPL-2022"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "AAPL-2023",
+          "page": 5,
+          "start_token": 448,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03252247488101534,
+          "score": 6.149676
+        },
+        {
+          "document_id": "AAPL-2024",
+          "page": 5,
+          "start_token": 448,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "hybrid_rank": 3,
+          "rrf_score": 0.03200204813108039,
+          "score": 6.104139
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 5,
+          "start_token": 224,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "hybrid_rank": 2,
+          "rrf_score": 0.032266458495966696,
+          "score": 4.44408
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 7,
+          "start_token": 0,
+          "dense_rank": 256,
+          "bm25_rank": 20,
+          "hybrid_rank": 43,
+          "rrf_score": 0.015664556962025317,
+          "score": 3.149145
+        },
+        {
+          "document_id": "AAPL-2024",
+          "page": 39,
+          "start_token": 0,
+          "dense_rank": 45,
+          "bm25_rank": 5,
+          "hybrid_rank": 8,
+          "rrf_score": 0.02490842490842491,
+          "score": 2.970549
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AAPL-2022": 2
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1730.35,
+      "group_ranks": {
+        "AAPL-2022": 3
+      },
+      "first_rank": 3,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "FL-003",
+      "category": "factual",
+      "question": "How many Rivian Class A shares did Amazon hold at the end of 2022, and what ownership and voting interests did they represent?",
+      "latency_ms": 2006.15,
+      "quoted_groups_at_5": [
+        "AMZN-2022"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "AMZN-2024",
+          "page": 57,
+          "start_token": 224,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "hybrid_rank": 3,
+          "rrf_score": 0.031746031746031744,
+          "score": 7.191115
+        },
+        {
+          "document_id": "AMZN-2022",
+          "page": 56,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 6.836399
+        },
+        {
+          "document_id": "AMZN-2023",
+          "page": 58,
+          "start_token": 0,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "hybrid_rank": 2,
+          "rrf_score": 0.03225806451612903,
+          "score": 6.452606
+        },
+        {
+          "document_id": "AMZN-2022",
+          "page": 43,
+          "start_token": 448,
+          "dense_rank": 25,
+          "bm25_rank": 28,
+          "hybrid_rank": 10,
+          "rrf_score": 0.023128342245989305,
+          "score": 1.463143
+        },
+        {
+          "document_id": "AMZN-2023",
+          "page": 45,
+          "start_token": 448,
+          "dense_rank": 44,
+          "bm25_rank": 52,
+          "hybrid_rank": 19,
+          "rrf_score": 0.018543956043956044,
+          "score": 1.195137
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AMZN-2022": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1834.31,
+      "group_ranks": {
+        "AMZN-2022": 2
+      },
+      "first_rank": 2,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "FL-004",
+      "category": "factual",
+      "question": "How much did Alphabet report in employee severance and related charges for 2023?",
+      "latency_ms": 1732.59,
+      "quoted_groups_at_5": [
+        "GOOG-2023"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "GOOG-2022",
+          "page": 84,
+          "start_token": 448,
+          "dense_rank": 14,
+          "bm25_rank": 7,
+          "hybrid_rank": 4,
+          "rrf_score": 0.028438886647841874,
+          "score": 8.521486
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 77,
+          "start_token": 224,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "hybrid_rank": 1,
+          "rrf_score": 0.031754032258064516,
+          "score": 8.040206
+        },
+        {
+          "document_id": "GOOG-2022",
+          "page": 32,
+          "start_token": 448,
+          "dense_rank": 91,
+          "bm25_rank": 16,
+          "hybrid_rank": 13,
+          "rrf_score": 0.019780411293133494,
+          "score": 7.835942
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 35,
+          "start_token": 448,
+          "dense_rank": 52,
+          "bm25_rank": 9,
+          "hybrid_rank": 9,
+          "rrf_score": 0.023421325051759832,
+          "score": 7.742594
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 36,
+          "start_token": 448,
+          "dense_rank": 53,
+          "bm25_rank": 3,
+          "hybrid_rank": 8,
+          "rrf_score": 0.024722573395139766,
+          "score": 7.257827
+        }
+      ],
+      "hybrid_group_ranks": {
+        "GOOG-2023": 9
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1580.7,
+      "group_ranks": {
+        "GOOG-2023": 4
+      },
+      "first_rank": 4,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "FL-006",
+      "category": "factual",
+      "question": "How large was NVIDIA's FY2023 Arm deal termination charge, rounded to two decimal places in billions, and what was written off?",
+      "latency_ms": 1946.59,
+      "quoted_groups_at_5": [
+        "NVDA-2023"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "NVDA-2023",
+          "page": 38,
+          "start_token": 224,
+          "dense_rank": 16,
+          "bm25_rank": 15,
+          "hybrid_rank": 6,
+          "rrf_score": 0.02649122807017544,
+          "score": 3.17662
+        },
+        {
+          "document_id": "NVDA-2022",
+          "page": 5,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 2.291303
+        },
+        {
+          "document_id": "NVDA-2022",
+          "page": 30,
+          "start_token": 224,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "hybrid_rank": 3,
+          "rrf_score": 0.031746031746031744,
+          "score": 1.881148
+        },
+        {
+          "document_id": "NVDA-2023",
+          "page": 5,
+          "start_token": 224,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "hybrid_rank": 2,
+          "rrf_score": 0.03225806451612903,
+          "score": 1.843842
+        },
+        {
+          "document_id": "NVDA-2023",
+          "page": 44,
+          "start_token": 448,
+          "dense_rank": 315,
+          "bm25_rank": 34,
+          "hybrid_rank": 50,
+          "rrf_score": 0.013304964539007091,
+          "score": 1.624196
+        }
+      ],
+      "hybrid_group_ranks": {
+        "NVDA-2023": 2
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1812.7,
+      "group_ranks": {
+        "NVDA-2023": 4
+      },
+      "first_rank": 4,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "FL-007",
+      "category": "factual",
+      "question": "According to Microsoft's FY2022 report, when did the Nuance purchase close and what was the total purchase price?",
+      "latency_ms": 1944.04,
+      "quoted_groups_at_5": [
+        "MSFT-2022"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "MSFT-2023",
+          "page": 80,
+          "start_token": 224,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 5.536028
+        },
+        {
+          "document_id": "MSFT-2022",
+          "page": 79,
+          "start_token": 224,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "hybrid_rank": 3,
+          "rrf_score": 0.03149801587301587,
+          "score": 5.442589
+        },
+        {
+          "document_id": "MSFT-2024",
+          "page": 80,
+          "start_token": 224,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "hybrid_rank": 2,
+          "rrf_score": 0.03200204813108039,
+          "score": 4.724377
+        },
+        {
+          "document_id": "MSFT-2022",
+          "page": 27,
+          "start_token": 448,
+          "dense_rank": 7,
+          "bm25_rank": 252,
+          "hybrid_rank": 19,
+          "rrf_score": 0.018130501339456564,
+          "score": 4.018518
+        },
+        {
+          "document_id": "MSFT-2022",
+          "page": 42,
+          "start_token": 448,
+          "dense_rank": 2,
+          "bm25_rank": 8,
+          "hybrid_rank": 4,
+          "rrf_score": 0.030834914611005692,
+          "score": 3.363126
+        }
+      ],
+      "hybrid_group_ranks": {
+        "MSFT-2022": 3
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1767.07,
+      "group_ranks": {
+        "MSFT-2022": 2
+      },
+      "first_rank": 2,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "FL-009",
+      "category": "semantic",
+      "question": "What currency movement more than explained Apple's FY2023 sales decline in Greater China, and which two products sold less?",
+      "latency_ms": 1958.39,
+      "quoted_groups_at_5": [
+        "AAPL-2023"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "AAPL-2023",
+          "page": 24,
+          "start_token": 224,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "hybrid_rank": 1,
+          "rrf_score": 0.032018442622950824,
+          "score": 5.227264
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 25,
+          "start_token": 448,
+          "dense_rank": 2,
+          "bm25_rank": 14,
+          "hybrid_rank": 3,
+          "rrf_score": 0.02964254577157803,
+          "score": 3.57205
+        },
+        {
+          "document_id": "AAPL-2024",
+          "page": 25,
+          "start_token": 224,
+          "dense_rank": 4,
+          "bm25_rank": 12,
+          "hybrid_rank": 4,
+          "rrf_score": 0.029513888888888888,
+          "score": 2.845067
+        },
+        {
+          "document_id": "AAPL-2023",
+          "page": 23,
+          "start_token": 224,
+          "dense_rank": 10,
+          "bm25_rank": 39,
+          "hybrid_rank": 8,
+          "rrf_score": 0.024386724386724387,
+          "score": 2.025415
+        },
+        {
+          "document_id": "AAPL-2024",
+          "page": 39,
+          "start_token": 0,
+          "dense_rank": 136,
+          "bm25_rank": 2,
+          "hybrid_rank": 14,
+          "rrf_score": 0.021231073074391045,
+          "score": 1.397575
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AAPL-2023": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1808.97,
+      "group_ranks": {
+        "AAPL-2023": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-011",
+      "category": "semantic",
+      "question": "Which offerings did Alphabet credit first and second for the expansion of its cloud business in 2023?",
+      "latency_ms": 1660.99,
+      "quoted_groups_at_5": [],
+      "all_quotes_at_5": false,
+      "top_5": [
+        {
+          "document_id": "GOOG-2024",
+          "page": 79,
+          "start_token": 0,
+          "dense_rank": 19,
+          "bm25_rank": 4,
+          "hybrid_rank": 1,
+          "rrf_score": 0.028283227848101264,
+          "score": 0.307968
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 87,
+          "start_token": 224,
+          "dense_rank": 135,
+          "bm25_rank": 1,
+          "hybrid_rank": 10,
+          "rrf_score": 0.021521647751155948,
+          "score": -0.084081
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 38,
+          "start_token": 0,
+          "dense_rank": 3,
+          "bm25_rank": 100,
+          "hybrid_rank": 9,
+          "rrf_score": 0.02212301587301587,
+          "score": -0.311541
+        },
+        {
+          "document_id": "GOOG-2022",
+          "page": 32,
+          "start_token": 672,
+          "dense_rank": 51,
+          "bm25_rank": 43,
+          "hybrid_rank": 20,
+          "rrf_score": 0.01871774687308668,
+          "score": -0.457643
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 42,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 229,
+          "hybrid_rank": 13,
+          "rrf_score": 0.01985365023540757,
+          "score": -1.075065
+        }
+      ],
+      "hybrid_group_ranks": {
+        "GOOG-2023": 67
+      },
+      "candidate_hit": false,
+      "candidate_all": false,
+      "candidate_all_quotes": false,
+      "rerank_ms": 1500.66,
+      "group_ranks": {
+        "GOOG-2023": 67
+      },
+      "first_rank": 67,
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "all_at_5": false,
+      "reciprocal_rank": 0.014925373134328358
+    },
+    {
+      "id": "FL-013",
+      "category": "semantic",
+      "question": "Why did Microsoft earn less revenue from gaming in FY2023, and what happened to console volume and pricing?",
+      "latency_ms": 1859.5,
+      "quoted_groups_at_5": [
+        "MSFT-2023"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "MSFT-2023",
+          "page": 48,
+          "start_token": 224,
+          "dense_rank": 2,
+          "bm25_rank": 11,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03021353930031804,
+          "score": 5.365996
+        },
+        {
+          "document_id": "MSFT-2022",
+          "page": 47,
+          "start_token": 448,
+          "dense_rank": 1,
+          "bm25_rank": 24,
+          "hybrid_rank": 5,
+          "rrf_score": 0.028298204527712725,
+          "score": 4.923735
+        },
+        {
+          "document_id": "MSFT-2024",
+          "page": 14,
+          "start_token": 224,
+          "dense_rank": 26,
+          "bm25_rank": 3,
+          "hybrid_rank": 6,
+          "rrf_score": 0.027500922849760058,
+          "score": 2.192025
+        },
+        {
+          "document_id": "MSFT-2024",
+          "page": 47,
+          "start_token": 0,
+          "dense_rank": 3,
+          "bm25_rank": 13,
+          "hybrid_rank": 2,
+          "rrf_score": 0.029571646010002173,
+          "score": 1.434067
+        },
+        {
+          "document_id": "MSFT-2024",
+          "page": 45,
+          "start_token": 224,
+          "dense_rank": 11,
+          "bm25_rank": 21,
+          "hybrid_rank": 7,
+          "rrf_score": 0.0264301860545992,
+          "score": 0.744409
+        }
+      ],
+      "hybrid_group_ranks": {
+        "MSFT-2023": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1679.24,
+      "group_ranks": {
+        "MSFT-2023": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-014",
+      "category": "semantic",
+      "question": "Which parts of LinkedIn and Office 365 count toward Microsoft's cloud revenue metric in its FY2023 definition?",
+      "latency_ms": 1717.84,
+      "quoted_groups_at_5": [],
+      "all_quotes_at_5": false,
+      "top_5": [
+        {
+          "document_id": "MSFT-2023",
+          "page": 45,
+          "start_token": 0,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "hybrid_rank": 4,
+          "rrf_score": 0.03076923076923077,
+          "score": 5.19454
+        },
+        {
+          "document_id": "MSFT-2022",
+          "page": 44,
+          "start_token": 224,
+          "dense_rank": 6,
+          "bm25_rank": 4,
+          "hybrid_rank": 2,
+          "rrf_score": 0.030776515151515152,
+          "score": 4.695389
+        },
+        {
+          "document_id": "MSFT-2023",
+          "page": 47,
+          "start_token": 224,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "hybrid_rank": 5,
+          "rrf_score": 0.03057889822595705,
+          "score": 4.534418
+        },
+        {
+          "document_id": "MSFT-2024",
+          "page": 44,
+          "start_token": 0,
+          "dense_rank": 11,
+          "bm25_rank": 11,
+          "hybrid_rank": 10,
+          "rrf_score": 0.028169014084507043,
+          "score": 4.498363
+        },
+        {
+          "document_id": "MSFT-2024",
+          "page": 43,
+          "start_token": 224,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 4.391679
+        }
+      ],
+      "hybrid_group_ranks": {
+        "MSFT-2023": 6
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1560.44,
+      "group_ranks": {
+        "MSFT-2023": 8
+      },
+      "first_rank": 8,
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "all_at_5": false,
+      "reciprocal_rank": 0.125
+    },
+    {
+      "id": "FL-016",
+      "category": "keyword",
+      "question": "In Amazon's 2023 shareholder letter, how did Graviton4 compare with Graviton3 on compute performance and memory bandwidth?",
+      "latency_ms": 1835.11,
+      "quoted_groups_at_5": [
+        "AMZN-2023"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "AMZN-2022",
+          "page": 4,
+          "start_token": 672,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "hybrid_rank": 2,
+          "rrf_score": 0.03200204813108039,
+          "score": 3.3858
+        },
+        {
+          "document_id": "AMZN-2023",
+          "page": 3,
+          "start_token": 224,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 1.860759
+        },
+        {
+          "document_id": "AMZN-2023",
+          "page": 7,
+          "start_token": 672,
+          "dense_rank": 17,
+          "bm25_rank": 127,
+          "hybrid_rank": 16,
+          "rrf_score": 0.01833460656990069,
+          "score": -2.10481
+        },
+        {
+          "document_id": "AMZN-2022",
+          "page": 2,
+          "start_token": 0,
+          "dense_rank": 10,
+          "bm25_rank": 4,
+          "hybrid_rank": 3,
+          "rrf_score": 0.029910714285714284,
+          "score": -3.49638
+        },
+        {
+          "document_id": "AMZN-2022",
+          "page": 8,
+          "start_token": 0,
+          "dense_rank": 8,
+          "bm25_rank": 23,
+          "hybrid_rank": 4,
+          "rrf_score": 0.026754075124025514,
+          "score": -4.8842
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AMZN-2023": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1707.52,
+      "group_ranks": {
+        "AMZN-2023": 2
+      },
+      "first_rank": 2,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "FL-017",
+      "category": "keyword",
+      "question": "Which two partner groups receive payments included in TAC according to Alphabet's 2022 cost of revenues discussion?",
+      "latency_ms": 1715.11,
+      "quoted_groups_at_5": [
+        "GOOG-2022"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "GOOG-2023",
+          "page": 39,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 3.038724
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 33,
+          "start_token": 448,
+          "dense_rank": 11,
+          "bm25_rank": 7,
+          "hybrid_rank": 4,
+          "rrf_score": 0.02900988017658188,
+          "score": 2.728041
+        },
+        {
+          "document_id": "GOOG-2022",
+          "page": 30,
+          "start_token": 224,
+          "dense_rank": 2,
+          "bm25_rank": 5,
+          "hybrid_rank": 2,
+          "rrf_score": 0.0315136476426799,
+          "score": 2.445038
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 39,
+          "start_token": 448,
+          "dense_rank": 9,
+          "bm25_rank": 6,
+          "hybrid_rank": 3,
+          "rrf_score": 0.02964426877470356,
+          "score": 2.383114
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 59,
+          "start_token": 448,
+          "dense_rank": 28,
+          "bm25_rank": 14,
+          "hybrid_rank": 10,
+          "rrf_score": 0.024877149877149878,
+          "score": 2.010276
+        }
+      ],
+      "hybrid_group_ranks": {
+        "GOOG-2022": 2
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1567.06,
+      "group_ranks": {
+        "GOOG-2022": 3
+      },
+      "first_rank": 3,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "FL-018",
+      "category": "keyword",
+      "question": "In Alphabet's 2024 report, what does TPUs stand for and what kind of hardware are they?",
+      "latency_ms": 1790.85,
+      "quoted_groups_at_5": [
+        "GOOG-2024"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "GOOG-2024",
+          "page": 6,
+          "start_token": 448,
+          "dense_rank": 25,
+          "bm25_rank": 1,
+          "hybrid_rank": 4,
+          "rrf_score": 0.02815814850530376,
+          "score": 2.077652
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 44,
+          "start_token": 0,
+          "dense_rank": 40,
+          "bm25_rank": 30,
+          "hybrid_rank": 10,
+          "rrf_score": 0.021111111111111112,
+          "score": -0.82313
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 52,
+          "start_token": 0,
+          "dense_rank": 69,
+          "bm25_rank": 10,
+          "hybrid_rank": 9,
+          "rrf_score": 0.022037652270210407,
+          "score": -1.434018
+        },
+        {
+          "document_id": "NVDA-2024",
+          "page": 9,
+          "start_token": 448,
+          "dense_rank": 2,
+          "bm25_rank": 320,
+          "hybrid_rank": 20,
+          "rrf_score": 0.018760611205432938,
+          "score": -1.716196
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 89,
+          "start_token": 0,
+          "dense_rank": 117,
+          "bm25_rank": 17,
+          "hybrid_rank": 21,
+          "rrf_score": 0.01863673050113728,
+          "score": -1.734343
+        }
+      ],
+      "hybrid_group_ranks": {
+        "GOOG-2024": 4
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1618.51,
+      "group_ranks": {
+        "GOOG-2024": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-019",
+      "category": "keyword",
+      "question": "According to NVIDIA's FY2022 report, when did CUDA debut and what did it let developers use GPUs for?",
+      "latency_ms": 1916.29,
+      "quoted_groups_at_5": [],
+      "all_quotes_at_5": false,
+      "top_5": [
+        {
+          "document_id": "NVDA-2023",
+          "page": 4,
+          "start_token": 448,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03225806451612903,
+          "score": 2.214443
+        },
+        {
+          "document_id": "NVDA-2024",
+          "page": 4,
+          "start_token": 448,
+          "dense_rank": 16,
+          "bm25_rank": 6,
+          "hybrid_rank": 5,
+          "rrf_score": 0.028309409888357256,
+          "score": 1.164561
+        },
+        {
+          "document_id": "NVDA-2022",
+          "page": 7,
+          "start_token": 896,
+          "dense_rank": 28,
+          "bm25_rank": 3,
+          "hybrid_rank": 7,
+          "rrf_score": 0.027236652236652236,
+          "score": 0.946934
+        },
+        {
+          "document_id": "NVDA-2024",
+          "page": 5,
+          "start_token": 0,
+          "dense_rank": 6,
+          "bm25_rank": 5,
+          "hybrid_rank": 3,
+          "rrf_score": 0.030536130536130537,
+          "score": 0.90119
+        },
+        {
+          "document_id": "NVDA-2024",
+          "page": 6,
+          "start_token": 0,
+          "dense_rank": 12,
+          "bm25_rank": 4,
+          "hybrid_rank": 4,
+          "rrf_score": 0.029513888888888888,
+          "score": 0.840631
+        }
+      ],
+      "hybrid_group_ranks": {
+        "NVDA-2022": 2
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1760.81,
+      "group_ranks": {
+        "NVDA-2022": 6
+      },
+      "first_rank": 6,
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "all_at_5": false,
+      "reciprocal_rank": 0.16666666666666666
+    },
+    {
+      "id": "FL-020",
+      "category": "table",
+      "question": "What gross margin percentages did Apple report for Services and Products in FY2024, and how far apart were they?",
+      "latency_ms": 1727.66,
+      "quoted_groups_at_5": [
+        "AAPL-2024"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "AAPL-2024",
+          "page": 27,
+          "start_token": 0,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.032018442622950824,
+          "score": 7.721516
+        },
+        {
+          "document_id": "AAPL-2023",
+          "page": 26,
+          "start_token": 0,
+          "dense_rank": 9,
+          "bm25_rank": 3,
+          "hybrid_rank": 3,
+          "rrf_score": 0.03036576949620428,
+          "score": 7.264136
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 26,
+          "start_token": 0,
+          "dense_rank": 10,
+          "bm25_rank": 2,
+          "hybrid_rank": 2,
+          "rrf_score": 0.0304147465437788,
+          "score": 6.888809
+        },
+        {
+          "document_id": "AAPL-2024",
+          "page": 26,
+          "start_token": 0,
+          "dense_rank": 8,
+          "bm25_rank": 247,
+          "hybrid_rank": 21,
+          "rrf_score": 0.01796321134316919,
+          "score": 4.300709
+        },
+        {
+          "document_id": "AAPL-2024",
+          "page": 32,
+          "start_token": 0,
+          "dense_rank": 3,
+          "bm25_rank": 9,
+          "hybrid_rank": 4,
+          "rrf_score": 0.03036576949620428,
+          "score": 4.185009
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AAPL-2024": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1558.99,
+      "group_ranks": {
+        "AAPL-2024": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-022",
+      "category": "table",
+      "question": "From Alphabet's 2022 revenue table, what were YouTube ad revenues in 2021 and 2022, in millions?",
+      "latency_ms": 1812.81,
+      "quoted_groups_at_5": [
+        "GOOG-2022"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "GOOG-2022",
+          "page": 33,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03278688524590164,
+          "score": 8.497278
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 36,
+          "start_token": 224,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "hybrid_rank": 6,
+          "rrf_score": 0.030536130536130537,
+          "score": 7.951899
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 37,
+          "start_token": 0,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "hybrid_rank": 2,
+          "rrf_score": 0.03200204813108039,
+          "score": 7.766419
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 64,
+          "start_token": 0,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "hybrid_rank": 3,
+          "rrf_score": 0.03125763125763126,
+          "score": 7.751886
+        },
+        {
+          "document_id": "GOOG-2022",
+          "page": 60,
+          "start_token": 0,
+          "dense_rank": 4,
+          "bm25_rank": 4,
+          "hybrid_rank": 4,
+          "rrf_score": 0.03125,
+          "score": 7.580067
+        }
+      ],
+      "hybrid_group_ranks": {
+        "GOOG-2022": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1666.88,
+      "group_ranks": {
+        "GOOG-2022": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-023",
+      "category": "table",
+      "question": "Using NVIDIA's FY2024 market platform table, by how many millions of dollars did Data Center revenue rise from FY2023 to FY2024?",
+      "latency_ms": 1842.48,
+      "quoted_groups_at_5": [
+        "NVDA-2024"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "NVDA-2024",
+          "page": 79,
+          "start_token": 448,
+          "dense_rank": 7,
+          "bm25_rank": 19,
+          "hybrid_rank": 5,
+          "rrf_score": 0.027583600982429624,
+          "score": 5.120294
+        },
+        {
+          "document_id": "NVDA-2023",
+          "page": 86,
+          "start_token": 0,
+          "dense_rank": 8,
+          "bm25_rank": 11,
+          "hybrid_rank": 3,
+          "rrf_score": 0.028790389395194696,
+          "score": 3.942844
+        },
+        {
+          "document_id": "NVDA-2023",
+          "page": 38,
+          "start_token": 224,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "hybrid_rank": 2,
+          "rrf_score": 0.030536130536130537,
+          "score": 3.776777
+        },
+        {
+          "document_id": "NVDA-2024",
+          "page": 36,
+          "start_token": 224,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03200204813108039,
+          "score": 3.704621
+        },
+        {
+          "document_id": "NVDA-2022",
+          "page": 32,
+          "start_token": 448,
+          "dense_rank": 9,
+          "bm25_rank": 36,
+          "hybrid_rank": 6,
+          "rrf_score": 0.024909420289855072,
+          "score": 3.504529
+        }
+      ],
+      "hybrid_group_ranks": {
+        "NVDA-2024": 5
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1669.92,
+      "group_ranks": {
+        "NVDA-2024": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-025",
+      "category": "comparison",
+      "question": "Using their FY2022 reports, which company spent more on R&D, Apple or Microsoft, and by how many millions of dollars?",
+      "latency_ms": 1942.22,
+      "quoted_groups_at_5": [
+        "AAPL-2022"
+      ],
+      "all_quotes_at_5": false,
+      "top_5": [
+        {
+          "document_id": "MSFT-2022",
+          "page": 97,
+          "start_token": 0,
+          "dense_rank": 9,
+          "bm25_rank": 540,
+          "hybrid_rank": 31,
+          "rrf_score": 0.01615942028985507,
+          "score": 1.24428
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 32,
+          "start_token": 0,
+          "dense_rank": 5,
+          "bm25_rank": 468,
+          "hybrid_rank": 19,
+          "rrf_score": 0.017278554778554778,
+          "score": 1.227924
+        },
+        {
+          "document_id": "GOOG-2022",
+          "page": 36,
+          "start_token": 0,
+          "dense_rank": 14,
+          "bm25_rank": 14,
+          "hybrid_rank": 4,
+          "rrf_score": 0.02702702702702703,
+          "score": 0.943206
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 27,
+          "start_token": 672,
+          "dense_rank": 17,
+          "bm25_rank": 293,
+          "hybrid_rank": 32,
+          "rrf_score": 0.01581987417681469,
+          "score": 0.636394
+        },
+        {
+          "document_id": "AAPL-2022",
+          "page": 26,
+          "start_token": 448,
+          "dense_rank": 1,
+          "bm25_rank": 11,
+          "hybrid_rank": 1,
+          "rrf_score": 0.03047794966520434,
+          "score": 0.555447
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AAPL-2022": 1,
+        "MSFT-2022": 83
+      },
+      "candidate_hit": true,
+      "candidate_all": false,
+      "candidate_all_quotes": false,
+      "rerank_ms": 1778.36,
+      "group_ranks": {
+        "AAPL-2022": 2,
+        "MSFT-2022": 83
+      },
+      "first_rank": 2,
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "all_at_5": false,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "FL-026",
+      "category": "comparison",
+      "question": "Using Amazon's and Alphabet's 2023 filings, how much larger were AWS net sales than Google Cloud revenues in millions?",
+      "latency_ms": 1944.45,
+      "quoted_groups_at_5": [],
+      "all_quotes_at_5": false,
+      "top_5": [
+        {
+          "document_id": "AMZN-2022",
+          "page": 34,
+          "start_token": 224,
+          "dense_rank": 4,
+          "bm25_rank": 20,
+          "hybrid_rank": 7,
+          "rrf_score": 0.028125,
+          "score": 2.487613
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 37,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 12,
+          "hybrid_rank": 2,
+          "rrf_score": 0.03028233151183971,
+          "score": 2.209909
+        },
+        {
+          "document_id": "GOOG-2023",
+          "page": 42,
+          "start_token": 0,
+          "dense_rank": 17,
+          "bm25_rank": 11,
+          "hybrid_rank": 10,
+          "rrf_score": 0.027071520029266508,
+          "score": 1.963547
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 38,
+          "start_token": 0,
+          "dense_rank": 2,
+          "bm25_rank": 19,
+          "hybrid_rank": 5,
+          "rrf_score": 0.02878726010616578,
+          "score": 1.751654
+        },
+        {
+          "document_id": "AMZN-2023",
+          "page": 37,
+          "start_token": 0,
+          "dense_rank": 7,
+          "bm25_rank": 83,
+          "hybrid_rank": 22,
+          "rrf_score": 0.021918380127335352,
+          "score": 1.736534
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AMZN-2023": 28,
+        "GOOG-2023": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1774.75,
+      "group_ranks": {
+        "AMZN-2023": 9,
+        "GOOG-2023": 6
+      },
+      "first_rank": 6,
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "all_at_5": false,
+      "reciprocal_rank": 0.16666666666666666
+    },
+    {
+      "id": "FL-027",
+      "category": "comparison",
+      "question": "At their respective FY2023 year ends, how did Microsoft's reported full-time workforce compare with NVIDIA's reported employee count?",
+      "latency_ms": 1792.37,
+      "quoted_groups_at_5": [
+        "MSFT-2023"
+      ],
+      "all_quotes_at_5": false,
+      "top_5": [
+        {
+          "document_id": "MSFT-2023",
+          "page": 11,
+          "start_token": 0,
+          "dense_rank": 30,
+          "bm25_rank": 1,
+          "hybrid_rank": 2,
+          "rrf_score": 0.02750455373406193,
+          "score": 0.751349
+        },
+        {
+          "document_id": "MSFT-2023",
+          "page": 43,
+          "start_token": 448,
+          "dense_rank": 303,
+          "bm25_rank": 5,
+          "hybrid_rank": 21,
+          "rrf_score": 0.018139436321254504,
+          "score": 0.729015
+        },
+        {
+          "document_id": "NVDA-2024",
+          "page": 12,
+          "start_token": 224,
+          "dense_rank": 15,
+          "bm25_rank": 11,
+          "hybrid_rank": 3,
+          "rrf_score": 0.027417840375586856,
+          "score": 0.549173
+        },
+        {
+          "document_id": "NVDA-2023",
+          "page": 85,
+          "start_token": 0,
+          "dense_rank": 32,
+          "bm25_rank": 199,
+          "hybrid_rank": 35,
+          "rrf_score": 0.014730569078395164,
+          "score": 0.40417
+        },
+        {
+          "document_id": "MSFT-2023",
+          "page": 12,
+          "start_token": 0,
+          "dense_rank": 28,
+          "bm25_rank": 12,
+          "hybrid_rank": 8,
+          "rrf_score": 0.025252525252525252,
+          "score": 0.091536
+        }
+      ],
+      "hybrid_group_ranks": {
+        "MSFT-2023": 2,
+        "NVDA-2023": 48
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": false,
+      "rerank_ms": 1616.8,
+      "group_ranks": {
+        "MSFT-2023": 1,
+        "NVDA-2023": 13
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": false,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "FL-029",
+      "category": "comparison",
+      "question": "How much more operating income did AWS report than Google Cloud in 2024, based on Amazon's and Alphabet's segment results?",
+      "latency_ms": 1881.68,
+      "quoted_groups_at_5": [
+        "AMZN-2024",
+        "GOOG-2024"
+      ],
+      "all_quotes_at_5": true,
+      "top_5": [
+        {
+          "document_id": "GOOG-2024",
+          "page": 40,
+          "start_token": 448,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "hybrid_rank": 1,
+          "rrf_score": 0.032266458495966696,
+          "score": 6.144455
+        },
+        {
+          "document_id": "GOOG-2024",
+          "page": 41,
+          "start_token": 0,
+          "dense_rank": 1,
+          "bm25_rank": 16,
+          "hybrid_rank": 3,
+          "rrf_score": 0.029551337359792925,
+          "score": 5.897878
+        },
+        {
+          "document_id": "AMZN-2023",
+          "page": 37,
+          "start_token": 0,
+          "dense_rank": 2,
+          "bm25_rank": 28,
+          "hybrid_rank": 6,
+          "rrf_score": 0.02749266862170088,
+          "score": 4.922571
+        },
+        {
+          "document_id": "AMZN-2024",
+          "page": 2,
+          "start_token": 0,
+          "dense_rank": 7,
+          "bm25_rank": 8,
+          "hybrid_rank": 2,
+          "rrf_score": 0.029631255487269532,
+          "score": 4.757869
+        },
+        {
+          "document_id": "AMZN-2024",
+          "page": 39,
+          "start_token": 0,
+          "dense_rank": 22,
+          "bm25_rank": 6,
+          "hybrid_rank": 7,
+          "rrf_score": 0.027346637102734665,
+          "score": 3.957972
+        }
+      ],
+      "hybrid_group_ranks": {
+        "AMZN-2024": 7,
+        "GOOG-2024": 1
+      },
+      "candidate_hit": true,
+      "candidate_all": true,
+      "candidate_all_quotes": true,
+      "rerank_ms": 1718.5,
+      "group_ranks": {
+        "AMZN-2024": 5,
+        "GOOG-2024": 1
+      },
+      "first_rank": 1,
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "all_at_5": true,
+      "reciprocal_rank": 1.0
+    }
+  ],
+  "candidate_pool": {
+    "candidate_hit": 19,
+    "candidate_all": 18,
+    "candidate_all_quotes": 17
+  },
+  "median_rerank_ms": 1693.38
+}

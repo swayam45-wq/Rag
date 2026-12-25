@@ -33,19 +33,19 @@ SETTINGS = dict(model=MODEL, revision=REVISION, files=FILES, pooling="CLS", dime
                 manifest_sha256=sha256(MANIFEST.read_bytes().replace(b"\r\n", b"\n")).hexdigest())
 
 
-def model_path(name, fetch):
-    path = LOCAL / "bge" / Path(name).name
+def model_path(name, fetch, *, folder="bge", model=MODEL, revision=REVISION, files=FILES):
+    path = LOCAL / folder / Path(name).name
     if not path.exists():
         if not fetch:
-            raise FileNotFoundError("Run python -m finlens.baseline index first")
+            raise FileNotFoundError(f"Missing {path}. Run the index command for your method first.")
         path.parent.mkdir(parents=True, exist_ok=True)
-        url = f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{name}"
+        url = f"https://huggingface.co/{model}/resolve/{revision}/{name}"
         with urlopen(url, timeout=120) as response:
             content = response.read()
-        if sha256(content).hexdigest() != FILES[name]:
+        if sha256(content).hexdigest() != files[name]:
             raise ValueError(f"Unexpected model file: {name}")
         path.write_bytes(content)
-    if sha256(path.read_bytes()).hexdigest() != FILES[name]:
+    if sha256(path.read_bytes()).hexdigest() != files[name]:
         raise ValueError(f"Invalid checksum: {path}")
     return str(path)
 

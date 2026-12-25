@@ -1,4 +1,4 @@
-"""Build, inspect or evaluate dense, BM25 and fused retrieval."""
+"""Build, inspect or evaluate dense, BM25, hybrid and reranked search."""
 import argparse
 from contextlib import ExitStack, closing
 from hashlib import sha256
@@ -14,6 +14,7 @@ from qdrant_client import QdrantClient
 from .dense import DENSE, ROOT, Encoder, build, read_stats
 from .hybrid import bm25, fuse, postings, settings
 from .metrics import distinct_pages, quoted_groups, score, summarize
+from .rerank import CONFIG, POOL, Reranker, rerank
 
 DEV = ROOT / "eval/dev.jsonl"
 
@@ -45,7 +46,19 @@ def retrieve(client, encoder, question, count, pipeline=DENSE, *, lexical=None):
     return list(distinct_pages(hits))
 
 
-def evaluate(client, encoder, stats, pipeline=DENSE, *, lexical=None):
+def candidate_audit(initial, passages, evidence):
+    original = [(h.payload["document_id"], h.payload["page"]) for h in initial]
+    ranks = score(original, evidence)["group_ranks"]
+    covered = [r is not None and r <= POOL for r in ranks.values()]
+    return dict(hybrid_group_ranks=ranks, candidate_hit=any(covered),
+                candidate_all=all(covered),
+                candidate_all_quotes=len(quoted_groups(passages, evidence)) == len(evidence))
+
+
+def evaluate(client, encoder, stats, pipeline=DENSE, *, lexical=None, reranker=None):
+    method = retrieval_method(encoder, lexical)
+    if reranker is not None and method != "hybrid":
+        raise ValueError("Reranking requires hybrid retrieval")
     raw = DEV.read_bytes().replace(b"\r\n", b"\n")
     examples = [json.loads(line) for line in raw.splitlines()]
     if len(examples) != 20:
@@ -53,27 +66,37 @@ def evaluate(client, encoder, stats, pipeline=DENSE, *, lexical=None):
     results = []
     for row in examples:
         start = perf_counter()
-        hits = retrieve(client, encoder, row["question"], stats["chunks"], pipeline, lexical=lexical)
-        elapsed = (perf_counter() - start) * 1000
+        initial = retrieve(client, encoder, row["question"], stats["chunks"], pipeline, lexical=lexical)
+        retrieved = perf_counter()
+        hits = initial
+        if reranker is not None:
+            hits = rerank(client, pipeline.collection, reranker, row["question"], initial)
+        end = perf_counter()
+        elapsed = (end - start) * 1000
         if encoder is not None and len(hits) != stats["indexed_pages"]:
             raise RuntimeError("Incomplete page ranking")
         ranking = [(h.payload["document_id"], h.payload["page"]) for h in hits]
         # Post-retrieval audit, outside the timing window. No labels enter search.
-        records = client.retrieve(pipeline.collection, ids=[h.id for h in hits[:5]]) if hits else []
+        audit_hits = hits[:POOL if reranker is not None else 5]
+        records = client.retrieve(pipeline.collection, ids=[h.id for h in audit_hits]) if hits else []
         passages = {(r.payload["document_id"], r.payload["page"]): r.payload["text"]
                     for r in records}
-        quoted = quoted_groups(passages, row["evidence"])
+        quoted = quoted_groups({key: passages[key] for key in ranking[:5]}, row["evidence"])
+        extra = {}
+        if reranker is not None:
+            extra = candidate_audit(initial, passages, row["evidence"])
+            extra["rerank_ms"] = round((end - retrieved) * 1000, 2)
         results.append(dict(
             id=row["id"], category=row["category"], question=row["question"],
             latency_ms=round(elapsed, 2),
             quoted_groups_at_5=quoted,
             all_quotes_at_5=len(quoted) == len(row["evidence"]),
             top_5=[dict(**h.payload, score=round(h.score, 6)) for h in hits[:5]],
+            **extra,
             **score(ranking, row["evidence"]),
         ))
     packages = ("pymupdf", "onnxruntime", "tokenizers", "numpy", "qdrant-client")
-    method = retrieval_method(encoder, lexical)
-    return dict(
+    report = dict(
         split="dev", split_sha256=sha256(raw).hexdigest(), settings=settings(pipeline, method),
         packages={p: version(p) for p in packages}, index=stats,
         overall=summarize(results),
@@ -83,10 +106,19 @@ def evaluate(client, encoder, stats, pipeline=DENSE, *, lexical=None):
                      for k in sorted({r["category"] for r in results})},
         results=results,
     )
+    if reranker is not None:
+        report["settings"].update(method="rerank", reranker=CONFIG)
+        report["candidate_pool"] = {key: sum(r[key] for r in results)
+                                    for key in ("candidate_hit", "candidate_all", "candidate_all_quotes")}
+        report["median_rerank_ms"] = median(r["rerank_ms"] for r in results)
+    return report
 
 
-def search(client, encoder, stats, question, pipeline=DENSE, *, lexical=None):
-    hits = retrieve(client, encoder, question, stats["chunks"], pipeline, lexical=lexical)[:5]
+def search(client, encoder, stats, question, pipeline=DENSE, *, lexical=None, reranker=None):
+    hits = retrieve(client, encoder, question, stats["chunks"], pipeline, lexical=lexical)
+    if reranker is not None:
+        hits = rerank(client, pipeline.collection, reranker, question, hits)
+    hits = hits[:5]
     if not hits:
         print("No matching passages.")
         return
@@ -94,9 +126,13 @@ def search(client, encoder, stats, question, pipeline=DENSE, *, lexical=None):
     passages = {r.id: r.payload for r in records}
     method = retrieval_method(encoder, lexical)
     label = {"dense": "cosine", "bm25": "BM25", "hybrid": "RRF"}[method]
+    if reranker is not None:
+        label = "MiniLM logit"
     for rank, hit in enumerate(hits, 1):
         doc, page = hit.payload["document_id"], hit.payload["page"]
         print(f"{rank}. {doc}.pdf p. {page}  {label} {hit.score:.6f}")
+        if reranker is not None:
+            print(f"Hybrid page rank {hit.payload['hybrid_rank']}")
         if method == "hybrid":
             print(f"Chunk ranks: dense {hit.payload['dense_rank']}, "
                   f"BM25 {hit.payload.get('bm25_rank', 'unmatched')}")
@@ -111,7 +147,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pipeline", choices=["dense", "structured"], default="dense")
-    parser.add_argument("--method", choices=["dense", "bm25", "hybrid"], default="dense")
+    parser.add_argument("--method", choices=["dense", "bm25", "hybrid", "rerank"], default="dense")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("index", help="Download verified model files and create the index")
     search_cmd = commands.add_parser("search", help="Print passages from the five best pages")
@@ -133,14 +169,15 @@ def main():
         lexical = None
         if args.method != "dense":
             lexical = stack.enter_context(postings(client, pipeline, stats["chunks"]))
+        reranker = Reranker(fetch=True) if args.method == "rerank" else None
         if args.command == "index":
             print(f"BM25 ready for {stats['chunks']} passages.")
             return
         encoder = None if args.method == "bm25" else Encoder()
         if args.command == "search":
-            search(client, encoder, stats, args.question, pipeline, lexical=lexical)
+            search(client, encoder, stats, args.question, pipeline, lexical=lexical, reranker=reranker)
         else:
-            report = evaluate(client, encoder, stats, pipeline, lexical=lexical)
+            report = evaluate(client, encoder, stats, pipeline, lexical=lexical, reranker=reranker)
             suffix = "" if args.method == "dense" else f"-{args.method}"
             args.output = args.output or ROOT / f".local/{args.pipeline}{suffix}-dev.json"
             args.output.parent.mkdir(parents=True, exist_ok=True)

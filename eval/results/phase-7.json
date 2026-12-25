@@ -1,0 +1,91 @@
+{
+  "verifier": {
+    "model": "cross-encoder/nli-deberta-v3-xsmall",
+    "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "files": {
+      "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+      "onnx/model_quint8_avx2.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337"
+    }
+  },
+  "threshold": 0.75,
+  "prompt_hash": "541d7b6f3e3f2b680ca352d92bffbdef78c0ec8836ba9bea95d23d853271a639",
+  "results": [
+    {
+      "id": "NA-001",
+      "model": "mistral:latest",
+      "seconds": 52.24,
+      "before": "answered",
+      "after": "withheld",
+      "reason": "The passages do not cover all requested names or periods."
+    },
+    {
+      "id": "NA-002",
+      "model": "mistral:latest",
+      "seconds": 35.08,
+      "before": "answered",
+      "after": "withheld",
+      "reason": "The passages do not cover all requested names or periods."
+    },
+    {
+      "id": "NA-003",
+      "model": "mistral:latest",
+      "seconds": 40.36,
+      "before": "answered",
+      "after": "withheld",
+      "reason": "The passages do not cover all requested names or periods."
+    },
+    {
+      "id": "NA-004",
+      "model": "mistral:latest",
+      "seconds": 37.71,
+      "before": "abstained",
+      "after": "abstained"
+    },
+    {
+      "id": "NA-005",
+      "model": "mistral:latest",
+      "seconds": 77.75,
+      "before": "abstained",
+      "after": "abstained"
+    },
+    {
+      "id": "FL-001",
+      "model": "mistral:latest",
+      "seconds": 55.77,
+      "before": "answered",
+      "after": "answered",
+      "claims": [
+        {
+          "text": "38% of Apple's FY2022 net sales came through direct channels.",
+          "source": 3,
+          "file": "AAPL-2022.pdf",
+          "page": 5,
+          "entailment": 0.9833
+        }
+      ]
+    },
+    {
+      "id": "FL-016",
+      "model": "mistral:latest",
+      "seconds": 1988.77,
+      "before": "answered",
+      "after": "answered",
+      "claims": [
+        {
+          "text": "Graviton4 provides up to 30% better compute performance than Graviton3.",
+          "source": 1,
+          "file": "AMZN-2023.pdf",
+          "page": 3,
+          "entailment": 0.994
+        },
+        {
+          "text": "Graviton4 provides 75% more memory bandwidth than Graviton3.",
+          "source": 1,
+          "file": "AMZN-2023.pdf",
+          "page": 3,
+          "entailment": 0.989
+        }
+      ]
+    }
+  ]
+}
