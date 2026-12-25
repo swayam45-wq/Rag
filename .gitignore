@@ -1,4 +1,5 @@
 /data/raw/
+/.local/
 /tmp/
 .venv/
 __pycache__/

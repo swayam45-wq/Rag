@@ -1,6 +1,57 @@
 # FinLens
 
-Phase 1 provides a fixed set of public financial filings and questions for comparing retrieval methods and, later, GPT and Claude. No retrieval or model scores have been measured yet.
+FinLens compares retrieval methods over financial filings before introducing an answer model. Phase 2 measures dense retrieval on the fixed Phase 1 benchmark. The same evidence can later be used to compare GPT and Claude.
+
+## First untuned run
+
+The [saved development report](eval/results/dense-v1-dev.json) records every top-five page list, score, evidence-group rank, latency and configuration. A second run reproduced every top-five ranking and group rank. No held-out questions were used.
+
+| Metric | Dense baseline |
+| --- | ---: |
+| First page matches | 6/20 (30%) |
+| At least one labeled page in top five | 15/20 (75%) |
+| All required groups in top five | 13/20 (65%) |
+| Both filings in top five for comparisons | 1/4 (25%) |
+| Mean reciprocal rank | 0.4838 |
+| Median full-ranking time on the development machine | 70.9 ms |
+
+The index contains 5,476 chunks from 1,582 pages across 15 PDFs. Five trailing pages produced no tokens. The report lists them under `index.empty_pages`.
+
+Comparisons exposed a gap between finding one relevant filing and finding both. For FL-025, Apple ranked first but Microsoft's first labeled page ranked 37th. For FL-026, Alphabet ranked fifth while Amazon ranked 59th.
+
+### Label review
+
+Reviewing the misses uncovered two additional supporting pages in the requested filings. They remain outside the frozen scores above. Review these candidates with the other retrieval methods before versioning the labels and rescoring all runs.
+
+| Question | Additional PDF page | Rank | Support |
+| --- | --- | ---: | --- |
+| FL-004 | GOOG-2023 p. 77 | 2 | The workforce reduction note reports the 2023 severance total. |
+| FL-014 | MSFT-2023 p. 97 | 4 | The cloud revenue note names the qualifying portions of Office 365 and LinkedIn. |
+
+## Run dense retrieval
+
+After setting up the corpus below, run these commands from the repository root in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m finlens.baseline index
+.\.venv\Scripts\python.exe -m finlens.baseline search "What did Alphabet spend on employee severance in 2023?"
+.\.venv\Scripts\python.exe -m finlens.baseline evaluate
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The first index build downloads the [quantized ONNX export of BGE-small-en-v1.5](https://huggingface.co/Xenova/bge-small-en-v1.5/tree/ea104dacec62c0de699686887e3f920caeb4f3e3) and verifies both model and tokenizer checksums. It stores the model and a persistent local Qdrant collection under `.local/`. Subsequent runs reuse the completed index. Run one command at a time because Qdrant local mode locks the index. Search and evaluation work offline without Docker, GPU or API keys.
+
+Search prints the best passage from each of the first five distinct pages with its filename, physical page number and cosine similarity. Scores are similarities, not probabilities. Evaluation writes a new local report at `.local/dense-dev.json` by default, keeping the original benchmark separate.
+
+### Baseline settings
+
+1. Verify each PDF against the manifest. Extract sorted PyMuPDF text and collapse whitespace. Keep pages separate and skip pages without tokens.
+2. Split pages into 256-token windows with 32 tokens of overlap, before adding special tokens. Keep the original passage, document ID, page number and starting token as payload. Only the passage tokens contribute to the document vector.
+3. Run CPU inference in batches of 16. Normalize the 384-dimensional CLS vector. Prepend the [BGE retrieval instruction](https://huggingface.co/BAAI/bge-small-en-v1.5) only to queries.
+4. Rank every chunk by exact cosine similarity in Qdrant and keep the highest-ranked chunk per page. Use no metadata filters, keyword scoring or reranker. Compute reciprocal rank over all distinct pages.
+
+Latency includes query embedding, full ranking and page deduplication. It excludes model and index loading. A top-five page hit does not guarantee that the winning passage contains the answer. This experiment measures page retrieval only.
 
 ## Corpus
 
