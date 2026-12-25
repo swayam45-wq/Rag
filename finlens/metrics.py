@@ -12,6 +12,24 @@ def distinct_pages(hits):
             yield hit
 
 
+def quoted_groups(passages, evidence):
+    """Check each group against one returned passage on an accepted page.
+
+    Strict text diagnostic only. A paraphrase or a quote split across two
+    chunks can fail even if the user could answer from the retrieved page.
+    """
+    matched = []
+    for group in evidence:
+        doc = group["document_id"]
+        for source in [group, *group.get("alternatives", [])]:
+            text = passages.get((doc, source["page"]), "")
+            text = " ".join(text.split())
+            if all(quote in text for quote in source["quotes"]):
+                matched.append(doc)
+                break
+    return matched
+
+
 def score(ranking, evidence):
     if not evidence:
         raise ValueError("Abstention requires separate scoring")

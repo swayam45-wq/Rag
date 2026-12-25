@@ -1,6 +1,54 @@
 # FinLens
 
-FinLens compares retrieval methods over financial filings before introducing an answer model. Phase 2 measures dense retrieval on the fixed Phase 1 benchmark. The same evidence can later be used to compare GPT and Claude.
+FinLens compares retrieval methods over financial filings before introducing an answer model. Phase 2 measures dense retrieval on the fixed Phase 1 benchmark. Phase 3 changes how PDF pages become searchable passages. Both experiments run locally without API keys, hosted databases or paid inference.
+
+## Structure-aware retrieval
+
+The [Phase 3 comparison](eval/results/phase-3.md) and [per-question rankings](eval/results/structured-v1-dev.json) cover the same 20 development questions as Phase 2. Both runs used the same PDF checksums, encoder, cosine search and page scoring. The held-out split was excluded.
+
+| Measure | Fixed windows | Structure-aware |
+| --- | ---: | ---: |
+| Hit@1 | 6/20 | 6/20 |
+| Hit@5 | 15/20 | 16/20 |
+| All evidence groups in top five | 13/20 | 15/20 |
+| All reference excerpts in selected passages | 12/20 | 11/20 |
+| Both filings for comparisons | 1/4 | 1/4 |
+| Mean reciprocal rank | 0.4838 | 0.4869 |
+| Median full ranking in paired run | 104.5 ms | 226.2 ms |
+
+The structured index covers the same 1,582 searchable pages. It contains 8,760 text chunks and 2,864 table chunks. Of those 11,624 chunks, 9,637 have a detected section. The original baseline produced 5,476 chunks. The times above are from sequential reruns on one machine. Full ranking includes returning every hit to Python.
+
+**Interpretation.** FL-004 and FL-014 gained labeled hits while FL-025 lost one. Both gains involve the missing labels documented in [label review](#label-review). Counting those two additional pages in a separate sensitivity check gives 17/20 for fixed windows and 16/20 for structure-aware retrieval. The saved scores use unchanged labels. This small experiment does not establish a clear winner.
+
+Page coverage also hides passage selection errors. For FL-022 the structured run ranked the right page first but selected a sentence about the change in YouTube ad revenue instead of the row containing both annual totals. For FL-004 the winning passage contains the charge amount but begins partway through the labeled quote. Keep the fixed-window control when testing hybrid search.
+
+### Reproduce Phase 3
+
+Use the [corpus setup](#reproduce-the-data) and install the current `requirements.txt` once. If you have the Phase 2 checkout, the same PDFs, BGE model and vector index can be reused.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured index
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured search "What were Apple's gross margins by category in FY2024?"
+.\.venv\Scripts\python.exe -m finlens.baseline index
+.\.venv\Scripts\python.exe -m finlens.baseline evaluate
+.\.venv\Scripts\python.exe -m finlens.baseline --pipeline structured evaluate
+.\.venv\Scripts\python.exe -m finlens.compare .local/dense-dev.json .local/structured-dev.json
+```
+
+Omit `--pipeline structured` to run the original dense baseline. The two collections have separate directories under `.local/`. The comparison command checks the split, label and corpus fingerprints before comparing results. Use `--output` to save a report.
+
+Both evaluation commands also check the five winning passage texts against the reference excerpts **after** ranking. Each required filing must supply one accepted page whose winning passage contains every excerpt for that page, with whitespace collapsed. Section metadata is excluded. This strict diagnostic can miss paraphrases and split evidence. It is separate from page accuracy and is absent from the original Phase 2 snapshot.
+
+### How a PDF page becomes passages
+
+1. PyMuPDF extracts sorted page text with horizontal spacing. A local parser maps short heading-like lines, prose and aligned numeric rows to Unstructured `Title`, `NarrativeText` and `Table` elements. It removes a leading table-of-contents line and a trailing standalone page number on multi-line pages.
+2. Unstructured's `chunk_by_title` starts new sections at headings and isolates tables. Each call receives one page. The BGE tokenizer enforces the same 256-token budget as Phase 2.
+3. Prose windows overlap by 32 tokens within a section. When a passage lacks its heading, up to 48 heading tokens are included within the embedding budget. The passage text and detected section are available separately.
+4. Tables split between rows where possible. A first row containing at least two years repeats on later chunks when it fits. Oversized rows fall back to overlapping token windows. The table text keeps line breaks for inspection.
+5. Payloads include document ID, one-based PDF page, zero-based chunk index within that page, type, section and passage. The section is empty when the page has no preceding detected heading. No year, company or label filters enter retrieval.
+
+This approach uses Unstructured's element and chunking APIs with a custom PyMuPDF layout parser. It does not run OCR or a visual table model. Irregularly spaced columns, wrapped rows, multi-line headers and titles carried over from the previous page can lose context. Always check the PDF when interpreting a number.
 
 ## First untuned run
 

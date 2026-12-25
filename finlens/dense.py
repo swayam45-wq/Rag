@@ -1,5 +1,7 @@
 """Frozen page-bounded BGE baseline. No labels or company filters at index time."""
 from contextlib import closing
+from dataclasses import dataclass
+from collections.abc import Callable
 from hashlib import sha256
 from itertools import batched
 import json
@@ -29,7 +31,6 @@ SETTINGS = dict(model=MODEL, revision=REVISION, files=FILES, pooling="CLS", dime
                 extraction="PyMuPDF sorted text, whitespace collapsed, one page at a time",
                 search="Qdrant local exact cosine", collection=COLLECTION,
                 manifest_sha256=sha256(MANIFEST.read_bytes().replace(b"\r\n", b"\n")).hexdigest())
-INDEX = LOCAL / COLLECTION / sha256(json.dumps(SETTINGS).encode()).hexdigest()[:16]
 
 
 def model_path(name, fetch):
@@ -88,7 +89,25 @@ def page_chunks(tokenizer, text, document_id, page):
             break
 
 
-def corpus(tokenizer, stats):
+@dataclass(frozen=True)
+class Pipeline:
+    settings: dict
+    chunker: Callable
+
+    @property
+    def collection(self):
+        return self.settings["collection"]
+
+    @property
+    def index(self):
+        key = sha256(json.dumps(self.settings).encode()).hexdigest()[:16]
+        return LOCAL / self.collection / key
+
+
+DENSE = Pipeline(SETTINGS, page_chunks)
+
+
+def corpus(tokenizer, stats, pipeline):
     for report in json.loads(MANIFEST.read_text(encoding="utf8")):
         path = ROOT / "data/raw" / report["file"]
         if sha256(path.read_bytes()).hexdigest() != report["sha256"]:
@@ -96,45 +115,53 @@ def corpus(tokenizer, stats):
         print(f"Indexing {report['id']}", flush=True)
         with pymupdf.open(path) as pdf:
             for number, page in enumerate(pdf, 1):
-                chunks = list(page_chunks(tokenizer, page.get_text(sort=True), report["id"], number))
+                chunks = list(pipeline.chunker(tokenizer, page.get_text(sort=True), report["id"], number))
                 if chunks:
                     stats["indexed_pages"] += 1
                 else:
                     stats["empty_pages"].append([report["id"], number])
-                yield from chunks
+                for ids, payload in chunks:
+                    if "kind" in payload:
+                        counts = stats.setdefault("chunk_types", {})
+                        kind = payload["kind"]
+                        counts[kind] = counts.get(kind, 0) + 1
+                        if payload.get("section"):
+                            stats["with_section"] = stats.get("with_section", 0) + 1
+                    yield ids, payload
 
 
-def build():
+def build(pipeline=DENSE):
     encoder = Encoder(fetch=True)
     stats = dict(indexed_pages=0, empty_pages=[], chunks=0)
-    with closing(QdrantClient(path=str(INDEX))) as client:
-        marker = INDEX / "ready.json"
+    collection = pipeline.collection
+    with closing(QdrantClient(path=str(pipeline.index))) as client:
+        marker = pipeline.index / "ready.json"
         if marker.exists():
-            print(read_stats(client))
+            print(read_stats(client, pipeline))
             return
         # An interrupted build has no marker. Only recreate this dedicated collection.
-        if client.collection_exists(COLLECTION):
-            client.delete_collection(COLLECTION)
-        client.create_collection(COLLECTION, vectors_config=models.VectorParams(
+        if client.collection_exists(collection):
+            client.delete_collection(collection)
+        client.create_collection(collection, vectors_config=models.VectorParams(
             size=SETTINGS["dimensions"], distance=models.Distance.COSINE))
-        for batch in batched(corpus(encoder.tokenizer, stats), BATCH):
+        for batch in batched(corpus(encoder.tokenizer, stats, pipeline), BATCH):
             sequences, payloads = zip(*batch)
             vectors = encoder.embed(sequences)
             points = [models.PointStruct(id=stats["chunks"] + i, vector=v.tolist(), payload=p)
                       for i, (v, p) in enumerate(zip(vectors, payloads, strict=True))]
-            client.upsert(COLLECTION, points)
+            client.upsert(collection, points)
             stats["chunks"] += len(points)
-        if not stats["chunks"] or client.count(COLLECTION).count != stats["chunks"]:
+        if not stats["chunks"] or client.count(collection).count != stats["chunks"]:
             raise RuntimeError("Index is incomplete")
         marker.write_text(json.dumps(stats), encoding="utf8")
     print(stats)
 
 
-def read_stats(client):
-    marker = INDEX / "ready.json"
+def read_stats(client, pipeline=DENSE):
+    marker = pipeline.index / "ready.json"
     if not marker.exists():
-        raise RuntimeError("Run python -m finlens.baseline index first")
+        raise RuntimeError(f"Build the {pipeline.collection} index first")
     stats = json.loads(marker.read_text(encoding="utf8"))
-    if client.count(COLLECTION).count != stats["chunks"]:
+    if client.count(pipeline.collection).count != stats["chunks"]:
         raise RuntimeError("Index count differs from the completed build")
     return stats
