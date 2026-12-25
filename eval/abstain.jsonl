@@ -1,0 +1,5 @@
+{"id": "NA-001", "category": "abstain", "question": "What was Apple's FY2024 gross margin percentage for iPhone alone?", "answer": null, "evidence": [], "reason": "The Products margin covers multiple product lines."}
+{"id": "NA-002", "category": "abstain", "question": "What was the exact churn rate for US Prime memberships in December 2024?", "answer": null, "evidence": [], "reason": "Subscription revenue does not give monthly cancellations or the membership base."}
+{"id": "NA-003", "category": "abstain", "question": "How many Pixel phones did Alphabet sell worldwide in 2023?", "answer": null, "evidence": [], "reason": "Device revenue does not establish Pixel unit sales."}
+{"id": "NA-004", "category": "abstain", "question": "How many Xbox Series X consoles did Microsoft sell in Japan in FY2023?", "answer": null, "evidence": [], "reason": "The Xbox discussion does not break out units by model and country."}
+{"id": "NA-005", "category": "abstain", "question": "What was NVIDIA's realized average selling price for an H100 in FY2024?", "answer": null, "evidence": [], "reason": "Data Center revenue does not isolate H100 sales and unit counts."}
