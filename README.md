@@ -1,8 +1,16 @@
 # FinLens
 
-FinLens answers questions about Apple, Amazon, Alphabet, Microsoft and NVIDIA annual reports from FY2022 through FY2024. It searches 1,587 pages, checks each generated claim against the source PDF and links directly to the cited page. The default setup runs locally without API keys.
+[**Try the demo**](https://finlens-filings.vercel.app/) · [**Documentation**](docs/README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Evaluation](docs/evaluation.md)
+
+FinLens searches 1,587 pages of annual reports from Apple, Amazon, Alphabet, Microsoft and NVIDIA for FY2022–FY2024. The public demo finds passages and links to the original filings. The local app also generates answers, checks each claim against its cited PDF page and runs without API keys by default.
 
 ![FinLens research workspace showing the filing selector, model controls and suggested questions](docs/research-workspace.jpg)
+
+## Phase 12 · Public browser demo
+
+Search the same 15 filings in the [browser demo](https://finlens-filings.vercel.app/). Try “Microsoft Activision Blizzard purchase price FY2024” and open the result on page 79. The reader displays extracted text and links to the publisher’s PDF. Check the PDF for table layout and units.
+
+The first search downloads a static index with page text and compact vectors. A web worker combines BM25 with 64-dimensional latent semantic analysis, fuses page rankings, and selects matching passages. Searches and history stay in the current tab. The public edition runs on Vercel Hobby and uses no inference API. The evaluation screens describe the full local pipeline, which uses BGE, Qdrant, a cross-encoder reranker and optional model generation.
 
 ## Phase 11 · Held-out evaluation
 
