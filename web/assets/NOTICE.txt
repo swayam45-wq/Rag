@@ -1,5 +1,7 @@
 FinLens interface assets
 
+Public Sans is distributed under the SIL Open Font License. See public-sans-LICENSE.txt.
+
 Instrument Sans and DM Mono are distributed under the SIL Open Font License.
 See instrument-sans-LICENSE.txt and dm-mono-LICENSE.txt.
 

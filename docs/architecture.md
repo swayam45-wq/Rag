@@ -64,7 +64,9 @@ For example, a passage that says Windows revenue **grew** by $1.7 billion does n
 
 The [public demo](https://finlens-filings.vercel.app/) runs a smaller pipeline on the visitor’s device. A static index contains extracted filing text and quantized 64-dimensional vectors learned from page term frequencies using truncated singular value decomposition. A worker combines BM25 and latent similarity, then selects matching excerpts. The reader links each excerpt to its source PDF.
 
-Browser results can differ from local rankings. The demo has no inference endpoint. The model comparison and verification results in its evaluation screens come from recorded local experiments.
+Browser results can differ from local rankings. The demo has no inference endpoint. After a visitor selects a model, a separate worker loads [WebLLM](https://webllm.mlc.ai/docs/user/basic_usage.html) and runs SmolLM2 or Qwen 2.5 on WebGPU. The build checks the runtime and license against pinned SHA-256 hashes. Model weights come from Hugging Face and WebAssembly from GitHub. Questions and excerpts stay in the browser.
+
+Each request includes only the current question and up to five matching passages. The model selects a single source and drafts a short answer. FinLens rejects malformed responses, unknown source IDs and figures absent from the selected passage or its fiscal year. These checks cannot establish that a claim follows from the page. The model comparison and verification results in the evaluation screens come from recorded local experiments.
 
 ## What stays on disk
 

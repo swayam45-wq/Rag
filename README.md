@@ -2,15 +2,39 @@
 
 [**Try the demo**](https://finlens-filings.vercel.app/) · [**Documentation**](docs/README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Evaluation](docs/evaluation.md)
 
-FinLens searches 1,587 pages of annual reports from Apple, Amazon, Alphabet, Microsoft and NVIDIA for FY2022–FY2024. The public demo finds passages and links to the original filings. The local app also generates answers, checks each claim against its cited PDF page and runs without API keys by default.
+FinLens searches 1,587 pages of annual reports from Apple, Amazon, Alphabet, Microsoft and NVIDIA for FY2022–FY2024. The public demo finds passages, links to the original filings and can draft cited answers on your device. The local app checks each claim against its cited PDF page and runs without API keys by default.
 
 ![FinLens research workspace showing the filing selector, model controls and suggested questions](docs/research-workspace.jpg)
 
+## Phase 13 · Guided walkthrough
+
+The [landing page](https://finlens-filings.vercel.app/) follows three sample questions from a filing search to the original source page. **See how it works** plays a short walkthrough. Choose Apple, Microsoft or NVIDIA to switch examples. **Try in app** runs the selected search against the filing. The build checks each sample quotation against the extracted page.
+
+Open the [research app](https://finlens-filings.vercel.app/app) directly to skip the introduction. You can also go straight to the [filing library](https://finlens-filings.vercel.app/app#library), [model picker](https://finlens-filings.vercel.app/app#models) or [evaluation](https://finlens-filings.vercel.app/app#metrics).
+
 ## Phase 12 · Public browser demo
 
-Search the same 15 filings in the [browser demo](https://finlens-filings.vercel.app/). Try “Microsoft Activision Blizzard purchase price FY2024” and open the result on page 79. The reader displays extracted text and links to the publisher’s PDF. Check the PDF for table layout and units.
+Search the same 15 filings in the [browser demo](https://finlens-filings.vercel.app/app). Try “Microsoft Activision Blizzard purchase price FY2024” and open the result on page 79. The reader displays extracted text and links to the publisher’s PDF. Check the PDF for table layout and units.
 
 The first search downloads a static index with page text and compact vectors. A web worker combines BM25 with 64-dimensional latent semantic analysis, fuses page rankings, and selects matching passages. Searches and history stay in the current tab. The public edition runs on Vercel Hobby and uses no inference API. The evaluation screens describe the full local pipeline, which uses BGE, Qdrant, a cross-encoder reranker and optional model generation.
+
+### Try a browser model
+
+Select **Choose model** under the question box. On a device with WebGPU, load **SmolLM2** (about 220 MB) or **Qwen 2.5** (about 310 MB). Both run on your GPU without an API key. The first load fetches model files from Hugging Face and GitHub. The browser may cache them across visits.
+
+Ask “What share of Apple’s FY2022 sales came from direct channels?” Open the numbered citation to check **38%** on page 5. Browser drafts can misread figures or units. Switch back to **Search only** to release the model and browse passages directly.
+
+### Rebuild the static site
+
+After [preparing the corpus](#reproduce-the-data) and installing the app requirements, run these commands from the project root.
+
+```powershell
+npm install --prefix .local/webgpu-deps --ignore-scripts @mlc-ai/web-llm@0.2.89
+.\.venv\Scripts\python.exe scripts/build_demo.py
+.\.venv\Scripts\python.exe -m http.server 8092 --bind 127.0.0.1 --directory .local/finlens-filings
+```
+
+Open [the static preview](http://127.0.0.1:8092/). The build verifies every source PDF against the manifest. Its output contains the UI assets, extracted filing text, search vectors, published evaluation reports and hosting configuration. Deploy only the generated directory as a static site at the domain root. The public project uses a separate upload, so pushing the Python repository does not update it.
 
 ## Phase 11 · Held-out evaluation
 

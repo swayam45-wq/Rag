@@ -1,4 +1,4 @@
-import { $, esc, icon, logo, button, dialog, modal, request } from './ui.js';
+import { $, esc, icon, logo, button, dialog, modal, request, browserEdition } from './ui.js';
 
 let current, page, source, zoom, url, version = 0;
 function release() {
@@ -65,6 +65,18 @@ async function renderPage() {
     const blob = await request('/documents/'+current.id+'/pages/'+page,
       {passage: page === source?.page ? source.passage : ''});
     if (id !== version) return;
+    if (browserEdition) {
+      const text = blob.replace(/\s+/g,' ').trim();
+      const match = page===source?.page ? source.passage : '';
+      const start = match ? text.indexOf(match) : -1;
+      const body = start<0 ? esc(blob) : esc(text.slice(0,start)) +
+        '<mark>'+esc(match)+'</mark>'+esc(text.slice(start+match.length));
+      paper.innerHTML = `<section class="pageText"><div>Extracted text · Page ${page} · <a href="${esc($('#openPdf').href)}" target="_blank" rel="noopener">Open original PDF</a></div>
+        <p>${body || 'No text could be extracted from this page. Open the original PDF to view it.'}</p></section>`;
+      paper.scrollTo(0,0);
+      paper.querySelector('mark')?.scrollIntoView({block:'center'});
+      return;
+    }
     url = URL.createObjectURL(blob);
     paper.innerHTML = `<img src="${url}" alt="${current.company} filing, page ${page}">`;
     paper.scrollTo(0,0);
@@ -160,7 +172,7 @@ function renderEvaluation(results, {retrieval, generation, ragas, judge, replay}
     const models = Object.entries(generation);
     const pilot = models.map(([,r])=>r.results.find(item=>item.id==='FL-001'));
     const group = (label,read) => `<tr><th scope="row">${label}</th>${models.map(([,run])=>'<td>'+read(run)+'</td>').join('')}</tr>`;
-    results.innerHTML = `<p>${test ? `We set aside ${count} questions until all eight search methods were fixed.` : `We used ${count} questions to compare search methods during development.`} Each search returned five pages.</p>
+    results.innerHTML = `<p>${browserEdition ? 'These results cover the full local pipeline. The browser demo uses a smaller search index. ' : ''}${test ? `We set aside ${count} questions until all eight search methods were fixed.` : `We used ${count} questions to compare search methods during development.`} Each search returned five pages.</p>
       <div class="chartHead"><h2>Which search found the evidence?</h2><select id="metric" aria-label="Retrieval metric">
         <option value="recall_at_5">Evidence recall</option><option value="precision_at_5">Page precision</option>
         <option value="complete">All filings found</option>
@@ -191,6 +203,12 @@ function renderEvaluation(results, {retrieval, generation, ragas, judge, replay}
         <button class="primary" data-action="pilot">Check Apple’s filing · Page 5</button></details>` : ''}
       <a class="reportLink" href="${url}" download="phase-${test?11:8}.json">${icon('download')} Download Ragas ${esc(ragas)} results (JSON)</a>`;
     const metric = results.querySelector('#metric');
+    if (browserEdition) {
+      const downloads = { '/evaluations':'dev', '/evaluations/test':'test', '/evaluations/verifier':'verifier' };
+      for (const el of results.querySelectorAll('a.reportLink')) {
+        el.href = '/data/'+downloads[el.getAttribute('href')]+'.json';
+      }
+    }
     metric.onchange = () => {
       const complete = run => Object.values(run.scores || run.results).filter(r => r.recall === 1).length;
       const scores = runs.map(run => metric.value==='complete' ? complete(run)/count :

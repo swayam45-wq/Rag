@@ -26,6 +26,7 @@ img{object-fit:contain}
 .collapsed #sidebar{display:none}
 .brand{display:flex;align-items:center;gap:8px;font-size:25px;font-weight:650;letter-spacing:-1px;padding:0 9px;height:85px;flex-shrink:0}
 .brand img{width:31px}
+.homeLink{display:flex;align-items:center;gap:inherit;color:inherit;text-decoration:none}
 .mobileBrand{display:none}
 nav{padding-bottom:18px;border-bottom:1px solid #dfe6e2}
 #sidebar button:not(.icon){display:flex;justify-content:flex-start;width:100%;height:43px;padding:0 12px;gap:12px;font-size:14.5px;color:#35433e}
@@ -121,6 +122,7 @@ mark{background:#fdf0bd;color:#1c362a}
 .excerptActions button:first-child{padding:0 7px;height:36px;font-size:14px;color:var(--green)}
 .excerptActions svg{width:17px}
 .waiting{color:var(--green);font-weight:500}
+.waiting button{text-decoration:underline;padding:6px}
 .waiting svg{animation:spin 2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .error{color:#843621}
@@ -183,6 +185,13 @@ dialog::backdrop{background:#0f211e50;backdrop-filter:blur(3px)}
 .modalBody label{display:block;font-weight:550;font-size:14px;margin:12px 0 7px}
 .modalBody select{display:block;width:100%;margin-top:6px}
 .wide{width:100%;margin-top:12px}
+.modalBody .deviceChoice{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:13px;border-radius:12px;cursor:pointer;margin:8px 0}
+.deviceChoice:has(:checked){background:var(--soft);border-color:var(--green)}
+.deviceChoice:has(:disabled){opacity:.62;cursor:default}
+.deviceChoice small{display:block;color:var(--muted);font-size:12px;font-weight:450;margin-top:2px}
+.deviceChoice input{margin-left:auto;accent-color:var(--green);width:16px;height:16px;flex-shrink:0}
+#deviceForm [role=status]{font-size:13px;margin-bottom:4px}
+#deviceForm progress{accent-color:var(--green);width:100%}
 input[type=checkbox]{accent-color:var(--green);margin:0 8px 0 0;vertical-align:-2px;width:16px;height:16px}
 .issuer{font-weight:600;border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}
 .years{justify-content:space-between}
@@ -196,6 +205,12 @@ input[type=checkbox]{accent-color:var(--green);margin:0 8px 0 0;vertical-align:-
 #scale{font:13px var(--mono)}
 .reader details{padding:10px 22px;background:var(--soft);font-size:14px;max-height:30vh;overflow:auto}
 #paper{background:#e8edeb;overflow:auto;flex:1;padding:16px}
+.pageText{padding:clamp(16px,4vw,40px);background:white;color:var(--ink);overflow-wrap:anywhere}
+.pageText div{color:var(--muted);font-size:14px;margin-bottom:20px}
+.pageText a{color:var(--green);font-weight:600}
+.pageText p{font-size:var(--zoom,100%);line-height:1.8;white-space:pre-wrap}
+.pageText mark{background:#fff0af;color:inherit}
+.empty{padding:20px 0;color:var(--muted)}
 #paper img{display:block;width:var(--zoom,100%);margin:auto;box-shadow:0 1px 12px #17282019}
 #toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 20px;border-radius:10px}
 #libraryCount{color:var(--muted);font-size:14px;padding:4px 0 10px}

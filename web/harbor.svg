@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-label="Sailboats crossing the river below a green city skyline at sunrise">
+  <!-- Morning light from the left. The low western shore leaves room for the headline. -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f7fbf8"/><stop offset=".73" stop-color="#fffef6"/><stop offset="1" stop-color="#ffdca7"/>
+    </linearGradient>
+    <radialGradient id="haze" cx=".77" cy=".42" r=".66">
+      <stop stop-color="#cfeee3"/><stop offset="1" stop-color="#cfeee3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2=".16" y2="1"><stop stop-color="#ffb55b"/><stop offset="1" stop-color="#ffe4a0"/></linearGradient>
+    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#fffbdf" stop-opacity=".78"/></linearGradient>
+    <linearGradient id="tide" x2=".86" y2=".15">
+      <stop stop-color="#d8f2e7"/><stop offset=".45" stop-color="#fff7cf"/><stop offset=".76" stop-color="#a3dad0"/><stop offset="1" stop-color="#559f96"/>
+    </linearGradient>
+    <linearGradient id="pier" x2="0" y2="1"><stop stop-color="#226555"/><stop offset="1" stop-color="#053832"/></linearGradient>
+    <pattern id="grid" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M1 1h3.7v5H1z" fill="#063e39" opacity=".68"/></pattern>
+    <pattern id="glass" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 0V6M0 .6H4" stroke="#eeffeb" stroke-width=".8" opacity=".62"/></pattern>
+    <pattern id="bands" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#0d4c43" stroke-width="3.5"/></pattern>
+    <pattern id="ribs" width="7" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3v10H0z" fill="#063e39"/><path d="M4 0v10" stroke="#ffe9b4" stroke-width="1.5"/>
+      <path d="M0 6h3" stroke="#588b73" stroke-width="1"/>
+    </pattern>
+    <pattern id="lit" width="12" height="12" patternUnits="userSpaceOnUse"><path fill="#ffeaad" d="M2 0h2v7H2zM7 0h1v7H7z"/></pattern>
+    <pattern id="stone" width="12" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H12M3 0V3.5H0M12 3.5H3M10 3V7" stroke="#ffedbf" stroke-opacity=".38" stroke-width=".7" fill="none"/></pattern>
+    <pattern id="truss" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L9 10 18 0M0 10L9 0 18 10" stroke="#074237" stroke-width="1.4" fill="none"/></pattern>
+    <g id="gull"><path d="M-18-5Q-6-6 0 1 6-9 17-9 5-6 0 5-7-3-18-5" fill="#18564c"/></g>
+    <g id="yacht">
+      <path d="M-48 2Q-1 0 44 3L10 7-64 6Z" fill="#f9ffdf"/>
+      <path d="M-23 -4L27-6 17 2H-15z" fill="#0b5146"/>
+      <path d="M-20-2L23-4" stroke="#f5b957" stroke-width="1.7"/>
+      <path d="M-3-4V-71" stroke="#164d44" stroke-width="1.5"/>
+      <path d="M-6-66Q-16-45-23-9L-6-11Z" fill="#ffffed" stroke="#73a38c" stroke-width=".6"/>
+      <path d="M0-59L2-11 23-12Z" fill="#fffdf1" stroke="#75a796" stroke-width=".8"/>
+      <path d="M0-59L2-11 8-11Z" fill="#ffc873"/><path d="M-4-71l-10 3 10 2z" fill="#ce6126"/>
+      <path d="M-12 5H15L4 16H-7L4 18-4 33-7 22-2 18-12 13Z" fill="#1e796b" opacity=".34"/>
+    </g>
+    <g id="ferry">
+      <path fill="#fffbe8" d="M-143 2L14-4 45 1 6 5Z"/>
+      <path fill="#124439" d="M-49-9L50-8 38 0H-38zM-17-22h8v6h-8z"/>
+      <path fill="#ffcf6a" d="M-40-16h77v8h-77zM-37-6h77v2h-77z"/>
+      <path fill="#fff6dc" d="M-45-18h85v3h-85zM-22-24h43v6h-43z"/>
+      <path d="M-37-12h72M-17-21H18" stroke="#17483b" stroke-width="4" stroke-dasharray="5 2"/>
+      <path d="M4-24V-31h4" stroke="#164d44" fill="none"/>
+    </g>
+  </defs>
+  <g id="panorama">
+  <path fill="url(#sky)" d="M0 0h1600v820H0z"/>
+  <path fill="url(#haze)" d="M0 0h1600v690H0z"/>
+  <g class="sunrise"><circle cx="1124" cy="389" r="195" fill="url(#sun)"/></g>
+  <g class="wind" fill="#fffef6" opacity=".88">
+    <path d="M714 331Q823 327 838 321Q851 310 886 313Q900 286 946 300Q963 299 977 323L1070 329Z"/>
+    <path d="M1301 258L1386 250Q1402 241 1419 245Q1441 213 1472 229Q1510 193 1553 234Q1581 225 1614 252Z"/>
+    <path d="M810 350L1069 343 1113 347 945 351ZM1198 266L1476 261 1524 267ZM745 496Q804 495 814 481Q829 473 852 477Q880 438 936 469Q963 455 986 484L1104 489Z"/>
+    <path d="M969 372L1224 364 1384 369 1125 372ZM1351 323L1628 306V318Z"/>
+  </g>
+  <g class="flock">
+    <use href="#gull" transform="translate(813 230) rotate(-11) scale(.78)"/>
+    <use href="#gull" transform="translate(859 201) rotate(10) scale(.49)"/>
+    <use href="#gull" transform="translate(880 245) rotate(17) scale(.63)"/>
+    <use href="#gull" transform="translate(945 222) rotate(8) scale(.38)"/>
+    <use href="#gull" transform="translate(797 277) rotate(-12) scale(.39)"/>
+  </g>
+  <path fill="#e3eed8" d="M0 630L73 618 121 632 189 629 307 657 460 643 590 625 689 626 818 585 944 587 1071 478 1263 514 1600 406V699H0Z"/>
+  <!-- distant -->
+  <path d="M0 536H1600V700H0Z" fill="url(#mist)"/>
+  <!-- middle -->
+  <!-- Art Deco crown and copper spire -->
+  <g id="summit">
+    <path d="M1182 133v122M1178 189h8v42h-8z" fill="#0a514a" stroke="#0a514a" stroke-width="2"/>
+    <path d="M1180 151v39M1185 175v26" stroke="#488978"/>
+    <path d="M1163 300L1171 246V215L1177 208H1187L1193 215V246L1202 300Z" fill="#ffeba7"/>
+    <path d="M1180 209H1188L1193 215V246L1202 300H1180Z" fill="#16594d"/>
+    <path d="M1170 243H1195M1171 239H1194M1170 222H1193M1171 218H1193M1170 231H1193" stroke="#1b5447" stroke-width="2"/>
+    <path d="M1174 215V264M1178 218V260M1182 215V266M1189 215V265" stroke="#438474" stroke-width="2"/>
+    <path d="M1154 339V294L1162 288V269L1174 253H1191L1203 269V288L1210 294V339Z" fill="#9dc49a"/>
+    <path d="M1185 253H1190L1203 269V288L1210 294V339H1185Z" fill="#064d45"/>
+    <path d="M1162 270h40v49h-40z" fill="url(#ribs)"/>
+    <path d="M1156 306H1207M1157 300H1207M1162 288H1203M1160 280H1203M1161 271H1203" stroke="#185b49" stroke-width="3"/>
+    <path d="M1159 298H1183M1161 278H1183M1163 269H1183" stroke="#fff1a6" stroke-width="2"/>
+    <path d="M1145 610V331L1151 329V312H1214V328L1221 331V610Z" fill="#e5d597"/>
+    <path d="M1149 334H1219V604H1149Z" fill="url(#ribs)"/>
+    <path d="M1155 312H1208V603H1155Z" fill="url(#ribs)"/>
+    <path d="M1195 313H1214V328L1222 331V600H1195Z" fill="#084c3e" opacity=".88"/>
+    <path d="M1199 315V569M1205 315V569M1211 318V589M1217 338V589" stroke="#4a907b" stroke-width="2"/>
+    <path d="M1146 332V554M1151 313V563M1165 312V585M1193 310V595" stroke="#ffefb2" stroke-width="3"/>
+    <path d="M1133 548V456H1140V424H1154V548Z" fill="#e8d191"/><path d="M1136 457H1154V549H1136Z" fill="url(#ribs)"/>
+    <path d="M1216 584V425H1227V453H1234V584Z" fill="#0b584b"/>
+  </g>
+  <!-- downtown -->
+  <path d="M0 692L733 687 1127 675 1600 664V713H0Z" fill="#12534a"/>
+  <path d="M0 696L733 691 1127 680 1600 669" fill="none" stroke="#efce8e" stroke-width="3"/>
+  <!-- waterfront -->
+  <path fill="url(#tide)" d="M0 695L645 702 1251 694 1600 681V820H0Z"/>
+  <!-- reflections -->
+  <g id="eastBridge">
+    <path d="M930 685L1610 505V528L936 690Z" fill="url(#pier)"/>
+    <g transform="matrix(1 -.265 0 1 930 686)"><path fill="url(#truss)" d="M0 0h680v10H0Z"/></g>
+    <!-- suspension -->
+    <g transform="translate(1440 364)">
+      <path fill="url(#pier)" fill-rule="evenodd" d="M-30 347L-20 10 -13 10V2L31-4V3L40 1 52 347ZM-4 180L-1 74Q1 52 10 44 21 53 22 74L26 173ZM-7 208L26 200 32 320H-11Z"/>
+      <path fill="#95b89a" d="M-30 340L-20 10 -9 10 -18 339ZM24 5L32 4 42 333 34 333Z"/>
+      <path fill="url(#stone)" d="M-30 339L-20 10 -5 10 -11 339ZM23 8L38 4 48 330 32 332Z"/>
+      <path fill="#0b3e34" d="M-25 7L43-2 44 6 -25 16ZM-32 331H58V352H-32Z"/>
+      <path stroke="#ddcc8a" d="M-20 22L36 14M-26 30L42 21M-24 39L41 30M-29 334H53" stroke-width="3"/>
+    </g>
+    <path d="M908 691Q1244 617 1425 374Q1515 427 1620 414M930 687Q1260 628 1472 368Q1542 424 1640 410" stroke="#08473a" stroke-width="3.2" fill="none"/>
+    <path d="M934 682L1610 501M941 696L1610 526" stroke="#123f34" stroke-width="2.5"/>
+    <path d="M1000 690v-14M1087 695v-37M1188 696v-62M1317 700V596" stroke="#10574a" stroke-width="12"/>
+    <path d="M1306 700H1328M1179 696H1199M1422 720H1500" stroke="#175347" stroke-width="4"/>
+  </g>
+  <!-- ripples -->
+  <g class="boat"><use href="#yacht" transform="translate(695 749) scale(1.34)"/></g>
+  <g class="distantBoat"><use href="#yacht" transform="translate(533 715) scale(.52)"/></g>
+  <g class="commuter"><use href="#ferry" transform="translate(1156 740) scale(.9)"/></g>
+  <!-- shore -->
+  </g>
+</svg>

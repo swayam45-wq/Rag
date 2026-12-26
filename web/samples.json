@@ -1,0 +1,23 @@
+[
+  {
+    "id":"AAPL-2022","company":"Apple","page":5,
+    "question":"What share of Apple’s FY2022 sales came from direct channels?",
+    "answer":"Direct channels accounted for 38% of Apple’s net sales in FY2022.",
+    "quote":"During 2022, the Company’s net sales through its direct and indirect distribution channels accounted for 38% and 62%, respectively, of total net sales.",
+    "figure":"38%"
+  },
+  {
+    "id":"MSFT-2024","company":"Microsoft","page":79,
+    "question":"What did Microsoft pay for Activision Blizzard in FY2024?",
+    "answer":"Microsoft paid $75.4 billion for Activision Blizzard, primarily in cash.",
+    "quote":"On October 13, 2023, we completed our acquisition of Activision Blizzard, Inc. (“Activision Blizzard”) for a total purchase price of $75.4 billion, consisting primarily of cash.",
+    "figure":"$75.4 billion"
+  },
+  {
+    "id":"NVDA-2024","company":"NVIDIA","page":36,
+    "question":"How much did NVIDIA’s Data Center revenue grow in FY2024?",
+    "answer":"NVIDIA’s Data Center revenue grew 217% in FY2024.",
+    "quote":"Data Center revenue for fiscal year 2024 was up 217%.",
+    "figure":"217%"
+  }
+]

@@ -1,4 +1,5 @@
 export const $ = selector => document.querySelector(selector);
+export const browserEdition = document.documentElement.dataset.edition === 'browser';
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 export const icon = name => `<svg aria-hidden="true"><use href="/ui/assets/icons.svg#${name}"/></svg>`;
@@ -7,6 +8,7 @@ export const button = (action, symbol, label, key='') =>
   `<button type="button" class="icon" data-action="${action}" data-key="${esc(key)}" aria-label="${label}" title="${label}">${icon(symbol)}</button>`;
 
 export async function request(url, data) {
+  if (browserEdition) return (await import('./browser.js')).browserRequest(url, data);
   const response = await fetch(url, data ? {
     method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
   } : {});

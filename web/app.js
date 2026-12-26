@@ -1,4 +1,4 @@
-import { $, esc, logo, icon, button, dialog, modal, notify, request } from './ui.js';
+import { $, esc, logo, icon, button, dialog, modal, notify, request, browserEdition } from './ui.js';
 import { preview, movePage, zoomPage, evaluations } from './reader.js';
 import { evidenceRows, modelAnswer, copyText, reference } from './evidence.js';
 import { drawSkyline } from './skyline.js';
@@ -40,6 +40,20 @@ const range = data => {
 for (const el of document.querySelectorAll('[data-icon]'))
   el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
 drawSkyline($('#skyline'));
+if (browserEdition) {
+  for (const brand of document.querySelectorAll('.brand,.mobileBrand')) {
+    const home = document.createElement('a');
+    home.href = '/';
+    home.className = 'homeLink';
+    home.append(brand.querySelector('img'), 'FinLens');
+    for (const node of [...brand.childNodes]) if (node.nodeType === Node.TEXT_NODE) node.remove();
+    brand.prepend(home);
+  }
+  $('[data-action=new]').innerHTML = icon('plus') + 'New search <kbd>Ctrl K</kbd>';
+  $('[data-action=chat]').innerHTML = icon('messages-square') + 'Filing search';
+  $('#pageName').textContent = 'Filing search';
+  $('#compare').hidden = true;
+}
 
 async function initialize() {
   try {
@@ -57,14 +71,14 @@ async function initialize() {
     $('#companies').innerHTML = companies().map(d => `
       <button data-action="company" data-key="${d.company}">${logo(d.company)}${d.company}
         <span class="ticker">${ticker(d)}</span></button>`).join('');
-    $('.statusLight').classList.toggle('ready', health.search_ready && !!model && health.verifier_ready);
+    $('.statusLight').classList.toggle('ready', health.search_ready && (browserEdition || !!model && health.verifier_ready));
     updateTools();
   } catch {
     connected = false;
     $('.statusLight').classList.remove('ready');
     $('#send').disabled = true;
     $('#system').textContent = 'System offline';
-    notify('Could not connect to FinLens. Check the local server.');
+    notify(browserEdition ? 'Could not load the filing library. Refresh to try again.' : 'Could not connect to FinLens. Check the local server.');
   }
 }
 function updateTools() {
@@ -73,16 +87,25 @@ function updateTools() {
   const owner = firms.length === 1 ? firms[0] : firms.length + ' companies';
   const count = selectedDocs.length;
   const subject = count === 1 ? owner+'’s '+range(selectedDocs)+' report' : count+' annual reports from '+owner;
-  $('#summary').textContent = mode === 'search' ? `Search ${subject}. Read matching passages without generating an answer.` :
+  $('#summary').textContent = browserEdition && !model ? `Search ${subject} or choose a model for a cited answer.` :
+    mode === 'search' ? `Search ${subject}. Read matching passages without generating an answer.` :
     `Search ${subject}. See the pages behind each answer.`;
   $('#system').textContent = !connected ? 'System offline' : !health?.search_ready ? 'Index unavailable' :
-    isHosted() ? 'Paid model selected' : mode === 'search' ? 'Local search' : 'Running locally';
+    browserEdition ? (model ? 'On-device AI' : 'Browser demo') : isHosted() ? 'Paid model selected' : mode === 'search' ? 'Local search' : 'Running locally';
   $('#compare').setAttribute('aria-pressed', isComparing());
   const primary = mode === 'local' ? model : mode === 'compare' ? 'claude' : mode;
   const other = mode === 'compare' ? 'gpt' : second;
   const selected = mode === 'search' ? icon('search') + 'Search only' :
     mark(primary) + esc(display(primary)) + (other ? ' + ' + esc(display(other)) : '');
-  $('#modelButton').innerHTML = selected + icon('chevron-down');
+  $('#modelButton').innerHTML = (browserEdition ? icon(model ? 'layers' : 'search')+(model || 'Choose model') : selected) + icon('chevron-down');
+  if (browserEdition) {
+    const label = model ? 'Ask about company filings' : 'Search company filings';
+    $('#intro label').textContent = label;
+    input.setAttribute('aria-label',label);
+    $('#modelButton').disabled = busy;
+    $('.footnote').textContent = model ? 'On-device drafts can be wrong. Check figures and units in the original PDF.' :
+      'Results are excerpts from public filings. Open the original PDF to check tables and figures.';
+  }
   const scopeLabel = !scope.length ? 'All '+docs.length+' filings' : scope.length === 1 ? scope[0] :
     new Set(showing().map(d => d.company)).size === 1 ? showing()[0].company : scope.length + ' filings';
   $('#scopeButton').innerHTML = icon('layers') + scopeLabel + icon('chevron-down');
@@ -130,8 +153,8 @@ function show(page) {
   if (mobile.matches) navigation(false);
   $('#chat').hidden = page !== 'chat';
   $('#page').hidden = page === 'chat';
-  $('#compare').hidden = page !== 'chat';
-  $('#pageName').textContent = {chat:'Research chat',library:'Filing library',metrics:'Evaluation results'}[page];
+  $('#compare').hidden = browserEdition || page !== 'chat';
+  $('#pageName').textContent = {chat:browserEdition?'Filing search':'Research chat',library:'Filing library',metrics:'Evaluation results'}[page];
   for (const el of document.querySelectorAll('nav button'))
     el.classList.toggle('current', el.dataset.action === page);
   $('#main').scrollTop = 0;
@@ -174,10 +197,11 @@ function renderLibrary() {
   $('#libraryCount').textContent = reports.length+' of '+docs.length+' reports · '+reports.reduce((sum,d)=>sum+d.pages,0).toLocaleString('en-US')+' pages';
   $('[data-action=askSelection]').disabled = !reports.length;
   $('[data-action=askSelection]').textContent = reports.length===1 ? 'Ask about this filing' : 'Ask across '+reports.length+' filings';
+  if (browserEdition) $('[data-action=askSelection]').textContent = reports.length===1 ? 'Search this filing' : 'Search '+reports.length+' filings';
   $('#reports').innerHTML = reports.map(d => `<div class="filing">
     <button data-action="read" data-key="${d.id}">${logo(d.company)}
     <b>${d.company}</b> FY${d.fiscal_year}<span>${d.pages} pages</span>${icon('book-open')}</button>
-    ${button('askDoc','message-square','Ask about '+d.company+' FY'+d.fiscal_year,d.id)}</div>`).join('') ||
+    ${button('askDoc',browserEdition?'search':'message-square',(browserEdition?'Search ':'Ask about ')+d.company+' FY'+d.fiscal_year,d.id)}</div>`).join('') ||
     '<p>No reports match both filters. Choose a different year or company.</p>';
 }
 function selectScope() {
@@ -203,6 +227,11 @@ function selectScope() {
   };
 }
 function chooseModels(compare=false) {
+  if (browserEdition) return import('./browser-models.js').then(({pickModel})=>pickModel(model, name=>{
+    model = name;
+    mode = name ? 'browser' : 'search';
+    updateTools();
+  })).catch(()=>notify('Could not open model settings. Refresh to retry.'));
   if (!info) return initialize();
   const names = health.verifier_ready ? info.local_models : [];
   const options = selected => names.map(m => `<option value="${esc(m)}" ${selected === m ? 'selected' : ''}>${esc(display(m))}</option>`).join('');
@@ -270,7 +299,7 @@ function lookup(key) {
 }
 
 function renderChat() {
-  $('#recent').innerHTML = chats.length ? '<div class="group">Recent chats</div>' + chats.map((chat,i) =>
+  $('#recent').innerHTML = chats.length ? '<div class="group">'+(browserEdition?'Recent searches':'Recent chats')+'</div>' + chats.map((chat,i) =>
     `<button class="${chat===active && view==='chat'?'current':''}" data-action="history" data-key="${i}" title="${esc(chat[0].question)}">${icon('message-square')}<span>${esc(chat[0].question)}</span></button>`).join('') : '';
   $('#intro').hidden = !!active;
   $('#thread').hidden = !active;
@@ -286,12 +315,13 @@ function renderChat() {
     const {report,question,error,pending} = entry;
     const answers = report?.answers || [];
     const html = answers.map((a,index) => modelAnswer(a,i,index,report.sources,display(a.model),
-      mark(a.provider === 'local' ? a.model : a.provider))).join('');
+      a.provider === 'browser' ? icon('layers') : mark(a.provider === 'local' ? a.model : a.provider))).join('');
     turn = turn || document.createElement('section');
     turn.className = 'turn';
     turn.innerHTML = `<h2>${esc(question)}</h2>
       ${error ? `<div class="error" role="alert">${esc(error)} <button data-action="exampleText" data-key="${i}">Edit question</button></div>` : ''}
-      ${pending ? `<p class="waiting">${icon('refresh-cw')}${esc(pending)} <span id="elapsed"></span></p>` : ''}
+      ${pending ? `<p class="waiting">${icon('refresh-cw')}${esc(pending)} <span id="elapsed"></span>
+        ${entry.controller ? '<button data-action="stopDraft" data-key="'+i+'">Stop</button>' : ''}</p>` : ''}
       ${html ? '<div class="answers">'+html+'</div>' : ''}
       ${report ? '<div class="sources">'+evidenceRows(report,i)+'</div>' : ''}`;
     if (open && !answers.length) {
@@ -331,15 +361,15 @@ $('#compose').onsubmit = async e => {
   const data = {question};
   if (scope.length) data.document_ids = scope;
   const searching = mode === 'search';
-  if (!searching) {
+  if (!searching && !browserEdition) {
     data.provider = mode;
     if (isHosted()) data.allow_paid = true;
     else data.local_model = model;
     if (second) data.second_local_model = second;
   }
   const generating = isComparing() ? 'Comparing both models on these pages' :
-    'Writing an answer with ' + display(mode === 'local' ? model : mode);
-  const entry = {question, pending:'Searching the selected filings', scope, revision:0};
+    'Writing an answer with ' + display(mode === 'local' || browserEdition ? model : mode);
+  const entry = {question, pending:browserEdition?'Searching the filings in your browser':'Searching the selected filings', scope, revision:0};
   if (!active) { active = []; chats.unshift(active); }
   active.push(entry);
   busy = true;
@@ -351,15 +381,19 @@ $('#compose').onsubmit = async e => {
     if ($('#elapsed')) $('#elapsed').textContent = Math.floor((Date.now()-start)/1000)+'s';
   },1000);
   try {
-    // Make passages available while local inference runs. The final answer always uses
-    // the exact sources returned by /ask, including its original source IDs.
+    // Browser drafts cite these search results. The Python API returns its own sources.
     const search = scope.length ? {question,document_ids:data.document_ids} : {question};
     entry.report = await request('/search',search);
-    if (!searching) {
+    if (!searching && (!browserEdition || entry.report.sources.length)) {
+      if (browserEdition) entry.controller = new AbortController();
       entry.pending = generating;
       entry.revision++;
       renderChat();
-      entry.report = await request('/ask',data);
+      if (browserEdition) {
+        const {generate} = await import('./browser-models.js');
+        try { entry.report.answers = [await generate(entry.report,model,entry.controller.signal)]; }
+        catch (error) { model = ''; mode = 'search'; throw error; }
+      } else entry.report = await request('/ask',data);
     }
   } catch (err) {
     entry.error = err.message === 'Failed to fetch' ? 'Connection lost. Check that FinLens is running, then try again.' : err.message;
@@ -370,6 +404,7 @@ $('#compose').onsubmit = async e => {
   } finally {
     busy = false;
     clearInterval(timer);
+    delete entry.controller;
     entry.pending = '';
     entry.revision++;
     renderChat();
@@ -377,6 +412,10 @@ $('#compose').onsubmit = async e => {
 };
 
 function settings() {
+  if (browserEdition) return modal('About the browser demo',`<p>Search combines BM25 keyword matches with semantic similarity learned from the filings. It ranks passages on your device. Your questions stay in this tab.</p>
+    <p>Choose a model to draft answers on a WebGPU device. Always check the cited page. The evaluation reports cover the local Python pipeline, which also supports claim verification and model comparison.</p>
+    <a class="reportLink" href="https://github.com/swayam45-wq/Rag" target="_blank" rel="noopener">Open the project on GitHub ${icon('external-link')}</a>
+    <button class="wide" data-action="clear" ${busy || !chats.length ? 'disabled' : ''}>Clear search history</button>`);
   modal('System settings',`<p>Hybrid search · ${connected && health?.search_ready ? 'Ready' : 'Unavailable'}</p>
     <p>Claim verification · ${connected && health?.verifier_ready ? 'Ready' : 'Unavailable'}</p>
     <p>Local models · ${connected ? esc(info.local_models.map(display).join(', ') || 'Start Ollama and install a model.') : 'Connection lost. Check the local server.'}</p>
@@ -394,6 +433,7 @@ const actions = {
   acquisition: () => preview(doc('MSFT-2024'), {page:79,passage:'On October 13, 2023, we completed our acquisition of Activision Blizzard, Inc. (“Activision Blizzard”) for a total purchase price of $75.4 billion, consisting primarily of cash.'}),
   askSelection: () => startChat(filtered().length === docs.length ? [] : filtered().map(d => d.id)),
   models: () => chooseModels(), scope: selectScope,
+  stopDraft: key => active[key].controller?.abort(),
   compare: () => {
     if (view !== 'chat') return;
     if (isComparing()) { second = ''; mode = model ? 'local' : 'search'; updateTools(); }
@@ -423,8 +463,10 @@ const actions = {
   },
   page: movePage, zoom: zoomPage, settings,
   refresh: async () => { await initialize(); settings(); },
-  clear: () => { if (confirm('Clear all chats in this tab?')) { chats.length=0; dialog.close(); startChat(); } },
-  help: () => modal('Using FinLens',`<p>Include the company and fiscal year in each question. FinLens starts a fresh search each time and doesn’t send previous messages to the model.</p>
+  clear: () => { if (confirm(browserEdition?'Clear all searches in this tab?':'Clear all chats in this tab?')) { chats.length=0; dialog.close(); startChat(); } },
+  help: () => browserEdition ? modal('Search annual reports',`<p>Try a company, a fiscal year and a topic such as “Apple FY2024 gross margin”. Use the filing selector to narrow your sources.</p>
+    <p>Open a result to read the extracted page. The arrow in the reader opens the original PDF. Check column headings and units there.</p>
+    <p>Enter searches. Ctrl or ⌘ + K starts a new search.</p>`) : modal('Using FinLens',`<p>Include the company and fiscal year in each question. FinLens starts a fresh search each time and doesn’t send previous messages to the model.</p>
     <p>Select a suggested question to edit it. Expand the row to preview pages from that filing.</p>
     <p>Click a numbered citation to open the PDF. Use the left and right arrow keys to change pages.</p>
     <p>Local answers can take a few minutes. Choose Search only in the model menu to read matches immediately.</p>
@@ -443,4 +485,26 @@ document.addEventListener('keydown', e => {
 dialog.addEventListener('click', e => {
   if (e.target === dialog && !dialog.matches(':hover')) dialog.close();
 });
-initialize();
+async function openLandingLink() {
+  if (!connected || !location.hash) return;
+  const params = new URLSearchParams(location.hash.slice(1));
+  const file = doc(params.get('read'));
+  if (file) return preview(file);
+  if (params.has('company') && docs.some(d => d.company === params.get('company'))) {
+    return library(params.get('company'));
+  }
+  if (params.has('library')) return library();
+  if (params.has('metrics')) return actions.metrics();
+  if (params.has('models')) return chooseModels();
+  if (!params.has('source') && !params.has('example')) return;
+  try {
+    const samples = await (await fetch('/ui/samples.json')).json();
+    const sample = samples.find(s => s.id === (params.get('source') || params.get('example')));
+    if (!sample) return;
+    if (params.has('source')) return preview(doc(sample.id), {page:sample.page,passage:sample.quote});
+    startChat([sample.id]);
+    fill(sample.question);
+    $('#compose').requestSubmit();
+  } catch { notify('Could not open that example. Try a search instead.'); }
+}
+initialize().then(() => { if (browserEdition) openLandingLink(); });

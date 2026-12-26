@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-drawn data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinLens · Search annual reports with page citations</title>
+  <meta name="description" content="Search 1,587 pages of company filings. Get a draft answer in your browser and check the figures on the original page.">
+  <meta name="theme-color" content="#f5fbf7">
+  <meta property="og:title" content="FinLens · Financial answers, backed by filings">
+  <meta property="og:description" content="Search 15 annual reports and follow the numbers back to their source.">
+  <meta property="og:image" content="https://finlens-filings.vercel.app/ui/assets/finlens-share.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/ui/assets/finlens.svg">
+  <link rel="stylesheet" href="/ui/assets/public-sans.css">
+  <link rel="stylesheet" href="/ui/landing.css">
+  <script src="/ui/landing.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="wordmark" href="/" rel="home"><img src="/ui/assets/finlens.svg" width="35" height="35" alt="">FinLens</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#how">How it works</a><a href="#filings">Filings</a><a href="#technology">Technology</a><a href="#benchmarks">Benchmarks</a>
+    </nav>
+    <div class="headerActions">
+      <a class="repo" href="https://github.com/swayam45-wq/Rag">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.2c-3.21.7-3.89-1.36-3.89-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.09 1.77 1.19 1.77 1.19 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.86 10.86 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+      <a class="launch small" href="/app">Open app {arrow-up-right}</a>
+      <button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">{menu}</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero ts-window">
+      <div class="harbor"><!-- harbor --></div>
+      <div class="wrap intro">
+        <h1 class="ts-title">Financial answers,<br><span>backed by filings.</span></h1>
+        <p>Search 1,587 pages of annual reports, ask questions, and trace each answer to the original page.</p>
+        <div class="action">
+          <a class="launch ts-button" href="/app"><span>Launch FinLens</span> {arrow-right}</a>
+          <a class="tour" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.8 7.5 16.5 12l-6.7 4.5z" fill="currentColor"/></svg>See how it works</a>
+        </div>
+      </div>
+      <button id="motion" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    </section>
+    <div class="strip wrap">
+      <span>Explore filings from</span>
+      <!-- companies -->
+    </div>
+    <section class="demo wrap block" id="how">
+      <div class="explain">
+        <h2>How it works</h2>
+        <p>Choose a company to try a sample question.</p>
+        <div class="samples" aria-label="Sample company" role="group"><!-- choices --></div>
+        <ol class="steps">
+          <li><button aria-pressed="true">{message-square}Ask a question</button>
+            <p>Include the company and fiscal year to narrow the search.</p></li>
+          <li><button aria-pressed="false">{text-search}Find the answer</button>
+            <p>Read matching text or choose a model to draft an answer.</p></li>
+          <li><button aria-pressed="false">{book-open}Check the citation</button>
+            <p>Open the cited page and check the units, dates and figures.</p></li>
+        </ol>
+      </div>
+      <div class="stage">
+        <div class="report">
+          <div class="docTitle"><img width="26" height="26" id="issuer" alt=""><span id="caption"></span><span>Sample</span></div>
+          <div class="result" aria-live="polite">
+            <h3 id="prompt"></h3>
+            <p id="draft"></p>
+            <blockquote id="excerpt"></blockquote>
+            <a id="source" class="more"></a>
+          </div>
+          <div class="controls"><button id="advance" class="launch small">Show answer {arrow-right}</button>
+          <a class="more" id="try">Try in app {arrow-up-right}</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="library block" id="filings">
+      <div class="wrap split">
+        <div><h2>15 annual reports.<br>Three fiscal years.</h2>
+        <p>Pick a year to open a filing in the reader. You can also search across all five companies at once.</p>
+        <a class="more" href="/app#library">Browse the filing library {library}</a></div>
+        <div class="shelf"><!-- shelf --></div>
+      </div>
+    </section>
+    <section class="engine block" id="technology">
+      <div class="wrap">
+        <h2>How a question finds its page</h2>
+        <p>Follow a search through the browser. Select a step to see what happens.</p>
+        <div class="pipeline">
+          <svg viewBox="0 0 900 200" preserveAspectRatio="none" aria-hidden="true">
+            <path id="route" d="M0 100H106C214 100 188 32 294 32H370C465 32 428 100 552 100H900M106 100C214 100 188 168 294 168H370C465 168 428 100 552 100"/>
+            <use href="#route"/>
+          </svg>
+          <button aria-pressed="true">{message-square}Question</button>
+          <button aria-pressed="false">{search}Keywords</button>
+          <button aria-pressed="false">{layers}Meaning</button>
+          <button aria-pressed="false">{list-filter}Ranking</button>
+          <button aria-pressed="false">{file-text}Pages</button>
+        </div>
+        <p class="trace" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="device wrap split block">
+      <div>
+        <h2>Run a model in<br>your browser.</h2>
+        <p>Choose a model to turn passages into a short draft with a page citation. Your question stays on your device.</p>
+        <a class="more" href="/app#models">Choose a model {cpu}</a>
+      </div>
+      <div>
+        <dl><div><dt>Search only</dt><dd>No model download</dd></div>
+          <div><dt>SmolLM2 · 360M</dt><dd>About 220 MB</dd></div>
+          <div><dt>Qwen 2.5 · 0.5B</dt><dd>About 310 MB</dd></div></dl>
+        <p>Models require WebGPU and a first download. Search works without a GPU. Always check a draft against its source.</p>
+      </div>
+    </section>
+    <section id="benchmarks" class="wrap split block">
+      <div>
+        <h2>Did search find the right pages?</h2>
+        <p>On ten held-out questions, reranking raised retrieval coverage from 5 to 8. The local verifier blocked all 20 answer drafts, including some correct ones.</p>
+        <a class="more" href="/app#metrics">Read the evaluation {chart-no-axes-column}</a>
+      </div>
+      <figure>
+        <figcaption>Questions with all required filings in the top five pages</figcaption>
+        <!-- metrics -->
+        <p>These results measure the local Python pipeline. Browser rankings can differ.</p>
+      </figure>
+    </section>
+    <section class="questions block">
+      <div class="wrap split">
+        <h2>Before you start</h2>
+        <div>
+          <details><summary>Is FinLens free? {plus}</summary><p>Yes. Search and browser models work without an account or API key. You can use search alone to skip the model download.</p></details>
+          <details><summary>Can I use GPT or Claude? {plus}</summary><p>The local Python app supports both with your own API keys. Hosted requests can cost money. You can also run Ollama locally. See the <a href="https://github.com/swayam45-wq/Rag/blob/main/docs/quickstart.md">local setup guide</a>.</p></details>
+          <details><summary>What leaves my device? {plus}</summary><p>Your browser downloads the index from FinLens. If you choose a model, it also fetches files from Hugging Face and GitHub. Questions and answers stay in the tab until you reload it.</p></details>
+          <details><summary>How do I verify a figure? {plus}</summary><p>Open a numbered citation, then use the external link in the reader to check the original PDF. Check the fiscal year and units above each table. PDF page counts include the cover.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="end">
+      <svg viewBox="0 0 1600 820" aria-hidden="true"><use href="#panorama"/></svg>
+      <div class="wrap"><h2>What will you look up first?</h2>
+        <a class="launch" href="/app">Launch FinLens {arrow-right}</a></div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="wordmark" href="/"><img src="/ui/assets/finlens.svg" width="28" height="28" alt="">FinLens</a>
+    <a href="https://github.com/swayam45-wq/Rag/tree/main/docs">Documentation</a>
+    <a href="https://github.com/swayam45-wq/Rag">GitHub</a><a href="#main">Back to top {arrow-up}</a>
+  </footer>
+</body>
+</html>

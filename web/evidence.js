@@ -10,7 +10,7 @@ function excerpt(text, question) {
     .filter(term => !skip.has(term) && (term.length >= 4 || /\d/.test(term))));
   const matches = [...text.matchAll(/[\p{L}\d]+%?/gu)].filter(m => terms.has(m[0].toLowerCase()));
   // Score at sentence boundaries first so an excerpt does not stop just before a figure.
-  const segments = [...text.matchAll(/(?:^|(?<=[.!?])\s+)(\S.*?)(?=[.!?]\s|$)/gu)];
+  const segments = [...text.matchAll(/(?:^|(?<=[.!?])\s+)(\S.*?)(?=(?<!\bInc)(?<!\bCorp)(?<!\bLtd)(?<!\b[A-Z])[.!?]\s|$)/gu)];
   let start = 0, end = Math.min(text.length,360), best = -1;
   const consider = (low,high) => {
     const words = matches.filter(m => m.index >= low && m.index < high).map(m => m[0].toLowerCase());
@@ -36,6 +36,7 @@ function excerpt(text, question) {
 }
 
 export function evidenceRows(report, turn, inspected) {
+  if (!report.sources.length) return '<p class="empty">No matching passages. Try a product, a figure or a topic, or broaden the filing selection.</p>';
   const verified = new Map();
   for (const answer of report.answers || []) {
     if (answer.status !== 'answered') continue;
@@ -57,7 +58,8 @@ export function evidenceRows(report, turn, inspected) {
 
 export function modelAnswer(a, turn, index, sources, label, image) {
   const answered = a.status === 'answered';
-  const message = a.status === 'abstained' ? 'These pages don’t contain enough information to answer. Try a different year or company.' :
+  const message = a.status === 'abstained' && a.provider === 'browser' ? 'The model couldn’t find a clear answer. Check the matching pages below.' :
+    a.status === 'abstained' ? 'These pages don’t contain enough information to answer. Try a different year or company.' :
     a.status === 'withheld' ? 'FinLens couldn’t confirm the answer in the filing. '+a.reason : a.error;
   return `<article><div class="model">${image}${esc(label)}
     <span>${(a.generation_ms/1000).toFixed(1)} s</span></div>
@@ -66,7 +68,7 @@ export function modelAnswer(a, turn, index, sources, label, image) {
       return `<p>${esc(c.text)} <button class="cite" data-action="source" data-key="${turn}-${c.source}"
         title="Open ${esc(reference(s))}" aria-label="Open ${esc(reference(s))}">${c.source}</button></p>`;
     }).join('') : '<p>'+esc(message)+'</p>'}
-    <div class="resultStatus">${answered ? icon('circle-check')+'Citations checked' +
+    <div class="resultStatus">${answered ? (a.provider === 'browser' ? 'On-device draft · Check the cited page' : icon('circle-check')+'Citations checked') +
       button('copyAnswer','copy','Copy answer with citations',turn+'-'+index) :
       {abstained:'Insufficient evidence',withheld:'Answer withheld',error:'Model unavailable'}[a.status]}</div></article>`;
 }
