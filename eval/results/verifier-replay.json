@@ -1,0 +1,229 @@
+{
+  "threshold": 0.75,
+  "verifier_sha256": "d5370f8e6dd342ff67e6a878adfae3a79f1a6a9a89d50580658537571e323ad6",
+  "test_replay": {
+    "attempts": 20,
+    "results": [
+      {
+        "id": "FL-002",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-002",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-005",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-005",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-008",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-008",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-010",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-010",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-012",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-012",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-015",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-015",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "answered"
+      },
+      {
+        "id": "FL-021",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-021",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-024",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-024",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-028",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-028",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-030",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "FL-030",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      }
+    ],
+    "before": 0,
+    "after": 7
+  },
+  "unsupported": {
+    "attempts": 10,
+    "results": [
+      {
+        "id": "NA-001",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "NA-001",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "NA-002",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "NA-002",
+        "model": "llama3:latest",
+        "before": "abstained",
+        "after": "abstained"
+      },
+      {
+        "id": "NA-003",
+        "model": "mistral:latest",
+        "before": "withheld",
+        "after": "withheld"
+      },
+      {
+        "id": "NA-003",
+        "model": "llama3:latest",
+        "before": "abstained",
+        "after": "abstained"
+      },
+      {
+        "id": "NA-004",
+        "model": "mistral:latest",
+        "before": "abstained",
+        "after": "abstained"
+      },
+      {
+        "id": "NA-004",
+        "model": "llama3:latest",
+        "before": "abstained",
+        "after": "abstained"
+      },
+      {
+        "id": "NA-005",
+        "model": "mistral:latest",
+        "before": "abstained",
+        "after": "abstained"
+      },
+      {
+        "id": "NA-005",
+        "model": "llama3:latest",
+        "before": "withheld",
+        "after": "withheld"
+      }
+    ],
+    "before": 0,
+    "after": 0
+  },
+  "controls": {
+    "attempts": 4,
+    "results": [
+      {
+        "id": "FL-001",
+        "model": "mistral:latest",
+        "before": "answered",
+        "after": "answered"
+      },
+      {
+        "id": "FL-001",
+        "model": "llama3:latest",
+        "before": "answered",
+        "after": "answered"
+      },
+      {
+        "id": "FL-016",
+        "model": "mistral:latest",
+        "before": "answered",
+        "after": "answered"
+      },
+      {
+        "id": "FL-016",
+        "model": "llama3:latest",
+        "before": "answered",
+        "after": "answered"
+      }
+    ],
+    "before": 4,
+    "after": 4
+  }
+}

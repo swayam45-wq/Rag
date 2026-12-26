@@ -1,5 +1,6 @@
 /data/raw/
 /.local/
+/.taste-skill/
 /tmp/
 .venv/
 __pycache__/

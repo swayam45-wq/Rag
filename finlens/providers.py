@@ -23,9 +23,9 @@ class Provider:
     key: str = field(default="", repr=False)
 
 
-def configure(name="local", allow_paid=False):
+def configure(name="local", allow_paid=False, *, local_model=None):
     if name == "local":
-        model = os.getenv("OLLAMA_MODEL", "mistral:latest").strip()
+        model = (local_model if local_model is not None else os.getenv("OLLAMA_MODEL", "mistral:latest")).strip()
         if not model or "cloud" in model.lower():
             raise ProviderError("Choose a locally installed Ollama model.")
         return [Provider(name, model)]
@@ -41,6 +41,23 @@ def configure(name="local", allow_paid=False):
             raise ProviderError(f"Set both {key_var} and {model_var} for {item}.")
         providers.append(Provider(item, model, key))
     return providers
+
+
+def installed_models():
+    """List local Ollama candidates. Generation still checks the weights via /api/show."""
+    connection = HTTPConnection(OLLAMA, timeout=2)
+    try:
+        connection.request("GET", "/api/tags")
+        response = connection.getresponse()
+        if response.status != 200:
+            raise ProviderError("Ollama model discovery failed.")
+        models = json.loads(response.read())["models"]
+        return sorted({m["name"] for m in models if not m.get("remote_host")
+                       and not m.get("remote_model") and "cloud" not in m["name"].lower()})
+    except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise ProviderError("Unable to list models. Check local Ollama.") from error
+    finally:
+        connection.close()
 
 
 def post(host, path, body, headers=None):

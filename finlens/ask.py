@@ -1,6 +1,6 @@
 """Ask a question using the structured hybrid index and a local model by default."""
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 import json
 import re
 import sys
@@ -44,14 +44,33 @@ NO_EVIDENCE = re.compile(
 )
 
 
-def evidence(question):
+@contextmanager
+def open_search():
+    """Own the local index and SQLite connection on the calling thread."""
     reports = {r["id"]: r for r in json.loads(MANIFEST.read_text(encoding="utf8"))}
+    if not (STRUCTURED.index / "ready.json").is_file():
+        raise RuntimeError("Build the structured index first")
+    encoder = Encoder()
     with closing(QdrantClient(path=str(STRUCTURED.index))) as client:
         count = read_stats(client, STRUCTURED)["chunks"]
         with postings(client, STRUCTURED, count) as db:
-            hits = retrieve(client, Encoder(), question, count, STRUCTURED, lexical=db)[:5]
-        records = client.retrieve(STRUCTURED.collection, ids=[hit.id for hit in hits])
-        by_id = {record.id: record.payload for record in records}
+            def search(question, document_ids=None):
+                hits = retrieve(client, encoder, question, count, STRUCTURED, lexical=db)
+                if document_ids:
+                    hits = [hit for hit in hits if hit.payload["document_id"] in document_ids]
+                hits = hits[:5]
+                records = client.retrieve(STRUCTURED.collection, ids=[hit.id for hit in hits])
+                return passages(hits, {r.id: r.payload for r in records}, reports)
+
+            yield search
+
+
+def evidence(question):
+    with open_search() as search:
+        return search(question)
+
+
+def passages(hits, by_id, reports):
     sources = []
     for number, hit in enumerate(hits, 1):
         payload = by_id[hit.id]
@@ -135,8 +154,9 @@ def assess(question, content, sources):
         return dict(status="error", error=f"Verification failed: {error}")
 
 
-def answer(question, providers):
-    sources = evidence(question)
+def answer(question, providers, *, sources=None):
+    if sources is None:
+        sources = evidence(question)
     prompt = json.dumps({"question": question, "sources": sources}, ensure_ascii=False)
     answers = []
     for provider in providers:

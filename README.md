@@ -1,6 +1,102 @@
 # FinLens
 
-FinLens answers questions about 15 financial filings and compares dense, keyword, hybrid and reranked search. The default path runs locally without API keys, hosted databases or paid inference.
+FinLens answers questions about Apple, Amazon, Alphabet, Microsoft and NVIDIA annual reports from FY2022 through FY2024. It searches 1,587 pages, checks each generated claim against the source PDF and links directly to the cited page. The default setup runs locally without API keys.
+
+![FinLens research workspace showing the filing selector, model controls and suggested questions](docs/research-workspace.jpg)
+
+## Phase 11 · Held-out evaluation
+
+On ten questions reserved for the final test, structured hybrid search retrieved every required filing for **5/10**. Reranking the same search raised that to **8/10**. The order reversed from development, so the app keeps its original search settings.
+
+Both models used the original passages. In the frozen run, verification blocked all 20 drafts, including several supported answers. See the [evaluation report](eval/results/phase-11.md), [question-level results](eval/results/phase-11.json) and [frozen settings](eval/phase-11-lock.json).
+
+### Current verifier
+
+The updated verifier accepted **7 of the same 20 drafts**, including both models’ answers about Apple’s fiscal calendar and Microsoft’s Activision Blizzard acquisition. It retained all four positive controls and displayed none of the ten responses to unsupported questions. These are [replayed decisions](eval/results/verifier-replay.json) on known cases. A new question set is needed to estimate accuracy. Some accepted answers remain incomplete, and the verifier still rejects calculations absent from the cited passage.
+
+When one sentence or two adjacent sentences contain the claim’s figures, names and matching terms, the verifier uses that span to reduce distractions. Ambiguous matches keep the wider context. PDF, issuer, period, unit and citation checks still apply to every claim. The entailment threshold remains 0.75. The original implementation remains in `finlens/verification_v1.py` for the locked benchmark.
+
+To replay both versions locally after collecting the Phase 8 pilot and Phase 11 generations, run `.\.venv\Scripts\python.exe -m finlens.replay_verifier`. It reuses identical model outputs and source passages, checks the original decisions against the published reports, then writes `.local/verifier-replay.json` without generating new answers.
+
+**Audit the saved results.** Install the [isolated Ragas environment](#reproduce-retrieval-scores), then run the following command. It recomputes page metrics, checks model pairing and verifies outcome totals and score averages. It needs neither model weights nor PDF downloads. Repeating the judgments themselves requires the private run cache or fresh inference.
+
+~~~powershell
+.\.local\metrics-env\Scripts\python.exe -m finlens.phase11_score --audit eval/results/phase-11.json
+~~~
+
+**Repeat the full run locally.** Prepare [both indexes](#reproduce-phase-3), the [verifier and local model](#phase-6--ask-a-question), the [reranker](#phase-5--local-cross-encoder-reranking) and the isolated Ragas environment. Ollama must have the exact local weights recorded in the lock for `mistral:latest`, `llama3:latest` and `qwen3:8b`. The lock also pins retrieval settings including SQLite 3.50.4. A changed tag, runtime or source file may prevent a comparable run. Keep the original lock intact.
+
+~~~powershell
+ollama list
+.\scripts\phase11.ps1
+~~~
+
+The script runs `finlens.final_eval` stages `rank`, `collect` and `export`, then scores them in Python 3.11, checks an offline replay byte for byte and audits the report. Use `-ReuseRankings` to resume after the ranking stage. The benchmark snapshots completed indexes for reading. Avoid rebuilding indexes during the run. Raw drafts, passages, vectors and judge responses stay under ignored `.local/` directories. New reports go to `.local/phase-11/report.json` and leave published results intact. Only local Ollama models run. GPT and Claude remain optional in the app.
+
+## Phase 10 · Research workspace
+
+After the [local setup](#phase-9--local-fastapi-backend), start the server from the repository root and open [FinLens](http://127.0.0.1:8000/).
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn finlens.api:app --host 127.0.0.1 --port 8000
+```
+
+FastAPI serves the app, fonts and icons from `web/`. No Node installation or frontend build is required. [Asset credits](web/assets/NOTICE.txt) are included.
+
+**Try a question.** Expand the Apple example to preview matching passages in the FY2022 filing. Select the question itself to edit it, then press Enter to ask. Shift + Enter adds a line. Each question runs a fresh search. Chat history stays in the current tab until reload.
+
+**Check the answer.** Search results appear while the model works. The final view separates cited pages from other matches. Select a citation to open the PDF, use the arrow keys to turn pages or copy an answer with its original filing URLs. Highlighting shows text matches. Check the full passage for context, especially for tables.
+
+**Change the scope.** Select filings in the composer or filter the library by company and year. The API accepts a nonempty `document_ids` array on search and ask. It filters the combined ranking before selecting up to five pages.
+
+**Choose a model.** Search only skips generation. Compare models runs two installed models on the same passages in sequence. The request supplies `local_model` and `second_local_model`. GPT and Claude both require the [hosted provider settings](#optional-hosted-models) and confirmation before each paid request.
+
+**Inspect the benchmark.** Open Evaluation results to compare eight search configurations. Switch between ten held-out questions and twenty development questions. Check the outcome for each test case or open the development pilot’s Apple example to inspect both answers against the original page. Viewing the reports runs no inference.
+
+## Phase 9 · Local FastAPI backend
+
+Complete the [corpus setup](#reproduce-the-data) and [Phase 6 setup](#phase-6--ask-a-question) once. From the repository root, install the API dependencies and start one server worker.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn finlens.api:app --host 127.0.0.1 --port 8000
+```
+
+Open the [interactive API docs](http://127.0.0.1:8000/docs) or use a second PowerShell window. The docs UI loads assets from a CDN. The local API itself works offline after setup.
+
+```powershell
+$api = 'http://127.0.0.1:8000'
+Invoke-RestMethod "$api/health"
+Invoke-RestMethod "$api/models"
+$body = @{ question = 'How did Graviton4 compare with Graviton3 on compute performance and memory bandwidth according to Amazon in 2023?' } | ConvertTo-Json
+$hits = Invoke-RestMethod "$api/search" -Method Post -ContentType 'application/json' -Body $body
+$hits.sources | Select-Object id, file, page, pdf_url
+$report = Invoke-RestMethod "$api/ask" -Method Post -ContentType 'application/json' -Body $body
+$report.answers | ConvertTo-Json -Depth 6
+```
+
+| Route | Response |
+| --- | --- |
+| `GET /health` | Readiness of the structured index and verifier, plus the manifest document count |
+| `GET /models` | Ollama availability, installed model names, default model and hosted configuration flags |
+| `GET /documents` | The 15 filings with issuer, year, page count, public URL and local PDF URL |
+| `GET /documents/{document_id}/pdf` | Checksum-verified PDF with byte-range support for viewers |
+| `POST /documents/{document_id}/pages/{page}` | PNG preview of one physical page. Send `{}` or supply a `passage` to highlight |
+| `GET /evaluations` | Published Phase 8 report in JSON |
+| `GET /evaluations/test` | Published Phase 11 report in JSON, with per-question retrieval and model outcomes |
+| `GET /evaluations/verifier` | Original and updated decisions on the same cached drafts, without draft text |
+| `POST /search` | Five distinct pages ranked by structured hybrid search, without model generation |
+| `POST /ask` | The same sources plus each model's status, claims, citation IDs, timing and available token counts |
+
+Each claim's `source` matches an `id` in that response's `sources`. Use the matching `pdf_url`, such as `/documents/AMZN-2023/pdf#page=3`, to open the physical page. Retrieved passages are candidates. Display only claims with status `answered`. Preserve the distinction between `abstained`, `withheld` and `error`.
+
+**Local inference is the default.** Omit `provider` to use Ollama. To choose a different installed model, add `"local_model": "llama3:latest"` to the ask request. The [optional hosted providers](#optional-hosted-models) require their environment variables, server-side `FINLENS_ALLOW_PAID=1`, and a request with `"allow_paid": true` and `provider` set to `gpt`, `claude` or `compare`. Leave the server flag unset for zero API charges. The API never accepts keys in request bodies.
+
+The local server holds the Qdrant directory lock while running. Stop it with Ctrl+C before indexing or running a CLI command that opens the same collection. Search uses a dedicated thread and remains available during generation. Run this unauthenticated API on loopback only.
+
+- **403** indicates missing hosted consent. **422** indicates invalid input, including questions exceeding 2,000 characters or the encoder's 512-token budget.
+- **429** means another answer is in progress. Wait at least the number of seconds in `Retry-After` before retrying.
+- **503** indicates an unavailable dependency or failure of every requested model. A comparison with one working provider returns **200** with both outcomes. After preparing a missing index or verifier, restart the server.
 
 ## Phase 8 · Offline Ragas evaluation
 
@@ -49,7 +145,7 @@ The output distinguishes `answered`, `abstained` (the generator declined), `with
 .\.venv\Scripts\python.exe -m finlens.verify_eval
 ```
 
-Collection uses local Ollama with five unsupported questions and two development controls. Only the question and retrieved sources enter the prompt. Retry regenerates missing or failed calls. Without flags the command replays cached responses, comparing the previous citation checks against the new verifier on identical outputs. Raw responses stay under the ignored `.local/verification/` directory. See the [saved regression results](eval/results/phase-7.json). The held-out set remains unused.
+Collection uses local Ollama with five unsupported questions and two development controls. Only the question and retrieved sources enter the prompt. Retry regenerates missing or failed calls. Without flags the command replays cached responses, comparing the previous citation checks against the new verifier on identical outputs. Raw responses stay under the ignored `.local/verification/` directory. See the [saved regression results](eval/results/phase-7.json). Phase 7 excluded the held-out questions.
 
 In the saved local run, Mistral abstained on two unsupported questions and verification blocked the other three. Both answerable controls passed, although FL-001 returned only the direct-sales share and missed the indirect share. This is a development regression check, not an estimate of general accuracy. FL-016 required a retry following an Ollama upgrade. Its elapsed time was anomalous and should not be used for latency comparisons.
 

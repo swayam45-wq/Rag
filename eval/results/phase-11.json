@@ -1,0 +1,2309 @@
+{
+  "split": "test",
+  "questions": 10,
+  "lock_sha256": "6728680c525cd3032594c35c93810c19c270cec88b78c42e335b774ed1ad74b5",
+  "ragas": "0.4.4",
+  "retrieval": {
+    "dense": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 2,
+          "rate": 0.2
+        },
+        "hit_at_5": {
+          "count": 5,
+          "rate": 0.5
+        },
+        "all_at_5": {
+          "count": 4,
+          "rate": 0.4
+        },
+        "mrr": 0.328627
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2024#24",
+            "AAPL-2022#37",
+            "AAPL-2023#23",
+            "AAPL-2023#58",
+            "AAPL-2024#48"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2023": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2024#11",
+            "NVDA-2023#12",
+            "NVDA-2024#12",
+            "NVDA-2022#5",
+            "NVDA-2022#30"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 22
+          },
+          "first_rank": 22,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.045454545454545456,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2023#81",
+            "MSFT-2022#80",
+            "MSFT-2024#41",
+            "MSFT-2024#79",
+            "MSFT-2022#54"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "AMZN-2024#2",
+            "AMZN-2023#3",
+            "AMZN-2022#11",
+            "AMZN-2023#2",
+            "AMZN-2023#12"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 40
+          },
+          "first_rank": 40,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.025,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2023#36",
+            "NVDA-2022#9",
+            "NVDA-2023#9",
+            "NVDA-2024#34"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2024#24",
+            "AAPL-2024#13",
+            "AAPL-2024#20"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#36",
+            "AMZN-2022#34",
+            "AMZN-2023#3",
+            "AMZN-2024#2",
+            "AMZN-2023#36"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 13
+          },
+          "first_rank": 13,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.07692307692307693,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2023#97",
+            "MSFT-2022#16",
+            "MSFT-2022#47",
+            "MSFT-2022#45",
+            "MSFT-2023#48"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "MSFT-2024": 9
+          },
+          "first_rank": 9,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.1111111111111111,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "GOOG-2023#35",
+            "GOOG-2023#56",
+            "GOOG-2022#49",
+            "GOOG-2024#54",
+            "GOOG-2023#53"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 20,
+            "GOOG-2024": 4
+          },
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 0.25,
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2023#35",
+            "NVDA-2022#30",
+            "NVDA-2023#36",
+            "NVDA-2024#34"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 9,
+            "AMZN-2022": 111
+          },
+          "first_rank": 9,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.1111111111111111,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "all_quotes_at_5": 2,
+      "precision_at_5": 0.12,
+      "recall_at_5": 0.45
+    },
+    "fixed-bm25": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 1,
+          "rate": 0.1
+        },
+        "hit_at_5": {
+          "count": 7,
+          "rate": 0.7
+        },
+        "all_at_5": {
+          "count": 6,
+          "rate": 0.6
+        },
+        "mrr": 0.318948
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2024#24",
+            "AAPL-2022#37",
+            "AAPL-2024#37",
+            "AAPL-2023#36",
+            "AAPL-2023#23"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2023": 5
+          },
+          "first_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.2,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2024#11",
+            "AMZN-2022#3",
+            "NVDA-2024#12",
+            "NVDA-2023#14",
+            "NVDA-2022#1"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 166
+          },
+          "first_rank": 166,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.006024096385542169,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2023#81",
+            "MSFT-2024#41",
+            "MSFT-2024#79",
+            "MSFT-2024#8",
+            "MSFT-2024#110"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "AMZN-2023#5",
+            "MSFT-2024#6",
+            "MSFT-2024#46",
+            "AMZN-2024#3",
+            "AMZN-2023#3"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 233
+          },
+          "first_rank": 233,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.004291845493562232,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#36",
+            "NVDA-2023#19",
+            "NVDA-2023#38",
+            "NVDA-2024#16",
+            "NVDA-2024#34"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2024#13",
+            "NVDA-2022#89",
+            "MSFT-2023#18"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#78",
+            "AMZN-2024#79",
+            "AMZN-2024#36",
+            "GOOG-2022#38",
+            "GOOG-2023#13"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2022#17",
+            "MSFT-2023#16",
+            "MSFT-2024#14",
+            "MSFT-2024#96",
+            "MSFT-2022#45"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 4
+          },
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.25,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "AAPL-2024#28",
+            "NVDA-2024#41",
+            "GOOG-2024#55",
+            "GOOG-2024#54",
+            "GOOG-2024#57"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 10,
+            "GOOG-2024": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.6,
+          "recall": 0.5
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "AMZN-2022#6",
+            "AMZN-2024#2",
+            "AAPL-2022#43",
+            "AAPL-2023#41",
+            "AMZN-2023#29"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 18,
+            "AMZN-2022": 16
+          },
+          "first_rank": 16,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.0625,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "all_quotes_at_5": 5,
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.65
+    },
+    "fixed-hybrid": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 2,
+          "rate": 0.2
+        },
+        "hit_at_5": {
+          "count": 8,
+          "rate": 0.8
+        },
+        "all_at_5": {
+          "count": 6,
+          "rate": 0.6
+        },
+        "mrr": 0.446669
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2024#24",
+            "AAPL-2022#37",
+            "AAPL-2023#23",
+            "AAPL-2023#36",
+            "AAPL-2024#37"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2023": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2024#11",
+            "NVDA-2024#12",
+            "NVDA-2023#12",
+            "NVDA-2023#13",
+            "NVDA-2024#78"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 27
+          },
+          "first_rank": 27,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.037037037037037035,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2023#81",
+            "MSFT-2024#41",
+            "MSFT-2024#79",
+            "MSFT-2024#8",
+            "MSFT-2022#54"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "AMZN-2023#3",
+            "MSFT-2024#41",
+            "AMZN-2022#9",
+            "AMZN-2022#11",
+            "AMZN-2023#10"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 77
+          },
+          "first_rank": 77,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.012987012987012988,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#36",
+            "NVDA-2023#38",
+            "NVDA-2022#31",
+            "NVDA-2024#36",
+            "NVDA-2023#42"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2024#13",
+            "AAPL-2024#24",
+            "AAPL-2022#23"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#36",
+            "AMZN-2024#79",
+            "AMZN-2024#49",
+            "AMZN-2022#54",
+            "AMZN-2023#81"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2023#97",
+            "MSFT-2022#45",
+            "MSFT-2022#47",
+            "MSFT-2024#96",
+            "MSFT-2024#47"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 4
+          },
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.25,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "GOOG-2024#54",
+            "GOOG-2024#57",
+            "GOOG-2024#36",
+            "GOOG-2024#55",
+            "GOOG-2022#49"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 7,
+            "GOOG-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 1.0,
+          "precision": 0.8,
+          "recall": 0.5
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2023#85",
+            "NVDA-2022#66",
+            "NVDA-2022#48",
+            "NVDA-2023#73",
+            "AMZN-2024#2"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 3,
+            "AMZN-2022": 22
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 0.5
+        }
+      ],
+      "all_quotes_at_5": 4,
+      "precision_at_5": 0.24,
+      "recall_at_5": 0.7
+    },
+    "fixed-rerank": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 3,
+          "rate": 0.3
+        },
+        "hit_at_5": {
+          "count": 8,
+          "rate": 0.8
+        },
+        "all_at_5": {
+          "count": 7,
+          "rate": 0.7
+        },
+        "mrr": 0.485882
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2024#24",
+            "AAPL-2023#36",
+            "AAPL-2024#37",
+            "AAPL-2023#23",
+            "AAPL-2022#37"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2023": 4
+          },
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.25,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2024#11",
+            "NVDA-2023#12",
+            "NVDA-2024#12",
+            "MSFT-2022#10",
+            "NVDA-2022#77"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 16
+          },
+          "first_rank": 16,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.0625,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2022#27",
+            "MSFT-2022#54",
+            "MSFT-2023#81",
+            "MSFT-2023#54",
+            "MSFT-2024#79"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "MSFT-2024": 5
+          },
+          "first_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.2,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "AMZN-2023#37",
+            "AMZN-2023#3",
+            "AMZN-2022#5",
+            "AMZN-2023#2",
+            "AMZN-2024#2"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 77
+          },
+          "first_rank": 77,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.012987012987012988,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2022#31",
+            "NVDA-2023#42",
+            "NVDA-2024#16",
+            "NVDA-2023#19"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2024#13",
+            "AAPL-2024#115",
+            "AAPL-2024#54"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#36",
+            "AMZN-2023#81",
+            "AMZN-2024#79",
+            "AMZN-2022#78",
+            "AMZN-2022#34"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2024#96",
+            "MSFT-2023#97",
+            "MSFT-2022#97",
+            "MSFT-2023#48",
+            "MSFT-2023#65"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "GOOG-2024#40",
+            "AAPL-2024#33",
+            "GOOG-2024#55",
+            "GOOG-2023#54",
+            "AAPL-2023#32"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 2,
+            "GOOG-2024": 3
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2022#66",
+            "NVDA-2022#48",
+            "NVDA-2023#73",
+            "NVDA-2022#65",
+            "NVDA-2023#55"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 2,
+            "AMZN-2022": 7
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 0.5,
+          "precision": 0.2,
+          "recall": 0.5
+        }
+      ],
+      "all_quotes_at_5": 4,
+      "precision_at_5": 0.18,
+      "recall_at_5": 0.75
+    },
+    "structured": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 3,
+          "rate": 0.3
+        },
+        "hit_at_5": {
+          "count": 6,
+          "rate": 0.6
+        },
+        "all_at_5": {
+          "count": 5,
+          "rate": 0.5
+        },
+        "mrr": 0.423574
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2022#37",
+            "AAPL-2023#36",
+            "AAPL-2024#37",
+            "AAPL-2024#57",
+            "AAPL-2023#58"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2023": 10
+          },
+          "first_rank": 10,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.1,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2022#30",
+            "NVDA-2024#34",
+            "NVDA-2022#116",
+            "NVDA-2023#91",
+            "NVDA-2024#5"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 48
+          },
+          "first_rank": 48,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.020833333333333332,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2023#81",
+            "MSFT-2024#79",
+            "MSFT-2022#80",
+            "MSFT-2024#41",
+            "MSFT-2024#80"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "AMZN-2024#2",
+            "AMZN-2023#3",
+            "AMZN-2023#12",
+            "AMZN-2024#37",
+            "AMZN-2022#11"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 4
+          },
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.25,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2023#91",
+            "NVDA-2024#84",
+            "NVDA-2022#84",
+            "NVDA-2022#9"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2023#23",
+            "AAPL-2024#13",
+            "AAPL-2024#23"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#79",
+            "AMZN-2023#81",
+            "AMZN-2024#37",
+            "AMZN-2022#78",
+            "AMZN-2024#36"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2024#47",
+            "MSFT-2023#48",
+            "MSFT-2022#64",
+            "MSFT-2022#97",
+            "MSFT-2023#65"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "MSFT-2024": 14
+          },
+          "first_rank": 14,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.07142857142857142,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "GOOG-2022#49",
+            "GOOG-2022#48",
+            "GOOG-2023#3",
+            "GOOG-2024#57",
+            "GOOG-2024#58"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 38,
+            "GOOG-2024": 4
+          },
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 0.25,
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2023#91",
+            "NVDA-2022#29",
+            "NVDA-2022#75",
+            "NVDA-2024#33",
+            "NVDA-2024#84"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 23,
+            "AMZN-2022": 119
+          },
+          "first_rank": 23,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.043478260869565216,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "all_quotes_at_5": 4,
+      "precision_at_5": 0.14,
+      "recall_at_5": 0.55
+    },
+    "structured-bm25": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 5,
+          "rate": 0.5
+        },
+        "hit_at_5": {
+          "count": 6,
+          "rate": 0.6
+        },
+        "all_at_5": {
+          "count": 5,
+          "rate": 0.5
+        },
+        "mrr": 0.564134
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2023#23",
+            "AAPL-2024#24",
+            "AAPL-2023#36",
+            "AAPL-2024#37",
+            "AAPL-2022#37"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2022#7",
+            "GOOG-2022#30",
+            "GOOG-2023#34",
+            "GOOG-2024#35",
+            "GOOG-2022#36"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 60
+          },
+          "first_rank": 60,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.016666666666666666,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2023#81",
+            "MSFT-2024#79",
+            "MSFT-2024#41",
+            "MSFT-2024#8",
+            "MSFT-2023#54"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "MSFT-2024#8",
+            "MSFT-2022#8",
+            "MSFT-2023#9",
+            "AMZN-2023#5",
+            "MSFT-2023#46"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 154
+          },
+          "first_rank": 154,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.006493506493506494,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2023#19",
+            "NVDA-2023#36",
+            "NVDA-2023#42",
+            "NVDA-2024#16"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2023#23",
+            "AAPL-2024#13",
+            "AAPL-2022#23"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#79",
+            "AAPL-2024#26",
+            "AMZN-2024#36",
+            "AMZN-2023#81",
+            "GOOG-2024#38"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2024#8",
+            "MSFT-2024#47",
+            "MSFT-2023#16",
+            "MSFT-2024#14",
+            "MSFT-2022#45"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "MSFT-2024": 10
+          },
+          "first_rank": 10,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.1,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "AAPL-2024#36",
+            "AAPL-2024#26",
+            "GOOG-2024#50",
+            "AAPL-2024#28",
+            "AAPL-2024#33"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 1,
+            "GOOG-2024": 25
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 1.0,
+          "precision": 0.4,
+          "recall": 0.5
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2024#94",
+            "GOOG-2022#9",
+            "AMZN-2022#6",
+            "NVDA-2023#73",
+            "NVDA-2024#66"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 55,
+            "AMZN-2022": 75
+          },
+          "first_rank": 55,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.01818181818181818,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "all_quotes_at_5": 4,
+      "precision_at_5": 0.16,
+      "recall_at_5": 0.55
+    },
+    "structured-hybrid": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 3,
+          "rate": 0.3
+        },
+        "hit_at_5": {
+          "count": 6,
+          "rate": 0.6
+        },
+        "all_at_5": {
+          "count": 5,
+          "rate": 0.5
+        },
+        "mrr": 0.430285
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2023#36",
+            "AAPL-2022#37",
+            "AAPL-2024#37",
+            "AAPL-2024#24",
+            "AAPL-2023#23"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2023": 5
+          },
+          "first_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.2,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2024#11",
+            "GOOG-2022#32",
+            "NVDA-2022#7",
+            "NVDA-2022#79",
+            "NVDA-2023#38"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 27
+          },
+          "first_rank": 27,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.037037037037037035,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2023#81",
+            "MSFT-2024#79",
+            "MSFT-2024#41",
+            "MSFT-2024#8",
+            "MSFT-2023#54"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "GOOG-2024#38",
+            "AMZN-2023#3",
+            "MSFT-2022#45",
+            "MSFT-2024#45",
+            "GOOG-2023#37"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AMZN-2024": 18
+          },
+          "first_rank": 18,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.05555555555555555,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2024#36",
+            "NVDA-2024#39",
+            "NVDA-2022#31",
+            "MSFT-2023#48"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2024#13",
+            "AAPL-2023#23",
+            "AAPL-2024#23"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#79",
+            "AMZN-2023#81",
+            "AAPL-2024#26",
+            "GOOG-2024#38",
+            "AMZN-2022#78"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2024#47",
+            "MSFT-2023#48",
+            "MSFT-2022#64",
+            "MSFT-2022#97",
+            "MSFT-2024#63"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "MSFT-2024": 10
+          },
+          "first_rank": 10,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.1,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "GOOG-2024#50",
+            "GOOG-2022#45",
+            "AAPL-2024#36",
+            "GOOG-2023#49",
+            "AAPL-2023#35"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 3,
+            "GOOG-2024": 17
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": false,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 0.5
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2022#75",
+            "NVDA-2023#73",
+            "NVDA-2024#54",
+            "NVDA-2023#58",
+            "NVDA-2022#66"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 13,
+            "AMZN-2022": 135
+          },
+          "first_rank": 13,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.07692307692307693,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "all_quotes_at_5": 4,
+      "precision_at_5": 0.14,
+      "recall_at_5": 0.55
+    },
+    "structured-rerank": {
+      "overall": {
+        "questions": 10,
+        "hit_at_1": {
+          "count": 6,
+          "rate": 0.6
+        },
+        "hit_at_5": {
+          "count": 8,
+          "rate": 0.8
+        },
+        "all_at_5": {
+          "count": 8,
+          "rate": 0.8
+        },
+        "mrr": 0.701667
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "top_5": [
+            "AAPL-2023#23",
+            "AAPL-2024#24",
+            "AAPL-2023#36",
+            "AAPL-2024#37",
+            "AAPL-2022#37"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-005",
+          "top_5": [
+            "NVDA-2022#11",
+            "GOOG-2022#32",
+            "NVDA-2022#12",
+            "NVDA-2022#79",
+            "NVDA-2023#14"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "NVDA-2022": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-008",
+          "top_5": [
+            "MSFT-2024#41",
+            "MSFT-2024#79",
+            "MSFT-2022#80",
+            "MSFT-2023#81",
+            "MSFT-2022#54"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.4,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-010",
+          "top_5": [
+            "AMZN-2023#3",
+            "AMZN-2024#37",
+            "AMZN-2022#5",
+            "AMZN-2023#2",
+            "AMZN-2024#2"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 2
+          },
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.5,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-012",
+          "top_5": [
+            "NVDA-2023#38",
+            "NVDA-2024#39",
+            "NVDA-2023#42",
+            "NVDA-2022#31",
+            "NVDA-2023#19"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2023": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-015",
+          "top_5": [
+            "AAPL-2024#21",
+            "AAPL-2024#17",
+            "AAPL-2024#13",
+            "AAPL-2024#115",
+            "AAPL-2024#60"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AAPL-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-021",
+          "top_5": [
+            "AMZN-2024#36",
+            "AMZN-2023#81",
+            "AMZN-2024#79",
+            "AMZN-2022#78",
+            "AMZN-2023#36"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "AMZN-2024": 3
+          },
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-024",
+          "top_5": [
+            "MSFT-2024#96",
+            "MSFT-2023#97",
+            "MSFT-2022#97",
+            "MSFT-2024#47",
+            "MSFT-2023#48"
+          ],
+          "all_quotes_at_5": true,
+          "group_ranks": {
+            "MSFT-2024": 1
+          },
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "all_at_5": true,
+          "reciprocal_rank": 1.0,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        {
+          "id": "FL-028",
+          "top_5": [
+            "AAPL-2024#28",
+            "AAPL-2023#25",
+            "GOOG-2024#31",
+            "GOOG-2024#50",
+            "GOOG-2023#49"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "AAPL-2024": 10,
+            "GOOG-2024": 29
+          },
+          "first_rank": 10,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.1,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "id": "FL-030",
+          "top_5": [
+            "NVDA-2022#75",
+            "AMZN-2022#35",
+            "NVDA-2022#69",
+            "NVDA-2023#52",
+            "NVDA-2024#66"
+          ],
+          "all_quotes_at_5": false,
+          "group_ranks": {
+            "NVDA-2022": 12,
+            "AMZN-2022": 135
+          },
+          "first_rank": 12,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "all_at_5": false,
+          "reciprocal_rank": 0.08333333333333333,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "all_quotes_at_5": 7,
+      "precision_at_5": 0.18,
+      "recall_at_5": 0.8
+    }
+  },
+  "judge": "qwen3:8b",
+  "strictness": 1,
+  "pipeline": "structured-hybrid",
+  "generation": {
+    "llama3:latest": {
+      "answerable": 10,
+      "answered": 0,
+      "errors": 0,
+      "answered_only": {
+        "semantic_similarity": null,
+        "figure_recall": null,
+        "citation_precision": null,
+        "citation_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "model": "llama3:latest",
+          "input_sha256": "9afff08249c6a2a5a8adf840e7191ac3f5feedcef76f5a374fa4a0e497293c1a",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1313,
+            "output_tokens": 36
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.57695
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.973601,
+            "statements": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "FL-005",
+          "model": "llama3:latest",
+          "input_sha256": "c1c61fea03c27e7e0bb97c98510e60450ecab5902a310df07f6d5d3f6bbce407",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1134,
+            "output_tokens": 83
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-008",
+          "model": "llama3:latest",
+          "input_sha256": "e47724b2717d4a4364a1e70fa3692576df4996f55c3feb5a86cd967cd59cc9c5",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1334,
+            "output_tokens": 47
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.007813
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.942896,
+            "statements": 3,
+            "supported": 3
+          }
+        },
+        {
+          "id": "FL-010",
+          "model": "llama3:latest",
+          "input_sha256": "9984180f4df725fe75a469b5923e15f70adde50dc70d3cf456a6d9f81d3fd309",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1219,
+            "output_tokens": 50
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-012",
+          "model": "llama3:latest",
+          "input_sha256": "e8a6a18f1a34d2e9e6e5a69e698073393724e4a0f58e8bee55f0c6bd94666ccd",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1563,
+            "output_tokens": 71
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.667181
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.879058,
+            "statements": 3,
+            "supported": 3
+          }
+        },
+        {
+          "id": "FL-015",
+          "model": "llama3:latest",
+          "input_sha256": "a135e7294b60742813ac8ee9da233447f6dfe7a2d708eff9df6d76d23c41f2c9",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1359,
+            "output_tokens": 38
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.001396
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.725471,
+            "statements": 3,
+            "supported": 3
+          }
+        },
+        {
+          "id": "FL-021",
+          "model": "llama3:latest",
+          "input_sha256": "233ae0636a8269375470b8a1f2d09236f76bd785dbeee7aea152676267b09b08",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1002,
+            "output_tokens": 84
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-024",
+          "model": "llama3:latest",
+          "input_sha256": "8572ead309399c7c4a7cf044ee828df82e6b777bf5628a95279ef52bd7df0528",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1439,
+            "output_tokens": 38
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.051552
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 0.0,
+            "answer_relevancy": 0.934686,
+            "statements": 2,
+            "supported": 0
+          }
+        },
+        {
+          "id": "FL-028",
+          "model": "llama3:latest",
+          "input_sha256": "20d86f7ef0babf74533b0b147a74168e89aa97d8f693e24f87398cea4373b2c6",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 711,
+            "output_tokens": 54
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.000606
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 0.0,
+            "answer_relevancy": 0.0,
+            "statements": 2,
+            "supported": 0
+          }
+        },
+        {
+          "id": "FL-030",
+          "model": "llama3:latest",
+          "input_sha256": "37e61b26f88b6015696b5b52f5f6bab9537bc3b580b6506dd5fb765943052bb7",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 750,
+            "output_tokens": 38
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Missing evidence from a requested company.",
+          "blocked_draft_metrics": {
+            "faithfulness": 0.0,
+            "answer_relevancy": 0.916694,
+            "statements": 2,
+            "supported": 0
+          }
+        }
+      ],
+      "outcomes": {
+        "answered": 0,
+        "abstained": 0,
+        "withheld": 10,
+        "error": 0
+      },
+      "blocked_drafts": {
+        "count": 7,
+        "scored": 7,
+        "faithfulness": 0.571429,
+        "answer_relevancy": 0.767487
+      }
+    },
+    "mistral:latest": {
+      "answerable": 10,
+      "answered": 0,
+      "errors": 0,
+      "answered_only": {
+        "semantic_similarity": null,
+        "figure_recall": null,
+        "citation_precision": null,
+        "citation_recall": null,
+        "faithfulness": null,
+        "answer_relevancy": null
+      },
+      "results": [
+        {
+          "id": "FL-002",
+          "model": "mistral:latest",
+          "input_sha256": "9afff08249c6a2a5a8adf840e7191ac3f5feedcef76f5a374fa4a0e497293c1a",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1517,
+            "output_tokens": 63
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.555151
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.891575,
+            "statements": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "FL-005",
+          "model": "mistral:latest",
+          "input_sha256": "c1c61fea03c27e7e0bb97c98510e60450ecab5902a310df07f6d5d3f6bbce407",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1347,
+            "output_tokens": 126
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-008",
+          "model": "mistral:latest",
+          "input_sha256": "e47724b2717d4a4364a1e70fa3692576df4996f55c3feb5a86cd967cd59cc9c5",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1532,
+            "output_tokens": 68
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.019003
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.896981,
+            "statements": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "FL-010",
+          "model": "mistral:latest",
+          "input_sha256": "9984180f4df725fe75a469b5923e15f70adde50dc70d3cf456a6d9f81d3fd309",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1397,
+            "output_tokens": 55
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-012",
+          "model": "mistral:latest",
+          "input_sha256": "e8a6a18f1a34d2e9e6e5a69e698073393724e4a0f58e8bee55f0c6bd94666ccd",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1844,
+            "output_tokens": 91
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.103642
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.845661,
+            "statements": 4,
+            "supported": 4
+          }
+        },
+        {
+          "id": "FL-015",
+          "model": "mistral:latest",
+          "input_sha256": "a135e7294b60742813ac8ee9da233447f6dfe7a2d708eff9df6d76d23c41f2c9",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1526,
+            "output_tokens": 123
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "The verifier found insufficient support for a claim.",
+          "entailment_scores": [
+            0.001095
+          ],
+          "blocked_draft_metrics": {
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.928505,
+            "statements": 6,
+            "supported": 6
+          }
+        },
+        {
+          "id": "FL-021",
+          "model": "mistral:latest",
+          "input_sha256": "233ae0636a8269375470b8a1f2d09236f76bd785dbeee7aea152676267b09b08",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1355,
+            "output_tokens": 116
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-024",
+          "model": "mistral:latest",
+          "input_sha256": "8572ead309399c7c4a7cf044ee828df82e6b777bf5628a95279ef52bd7df0528",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 1719,
+            "output_tokens": 47
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-028",
+          "model": "mistral:latest",
+          "input_sha256": "20d86f7ef0babf74533b0b147a74168e89aa97d8f693e24f87398cea4373b2c6",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 823,
+            "output_tokens": 45
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Answer withheld. Invalid response or unverified citation."
+        },
+        {
+          "id": "FL-030",
+          "model": "mistral:latest",
+          "input_sha256": "37e61b26f88b6015696b5b52f5f6bab9537bc3b580b6506dd5fb765943052bb7",
+          "origin": "phase-11",
+          "usage": {
+            "input_tokens": 920,
+            "output_tokens": 32
+          },
+          "raw": "claims",
+          "status": "withheld",
+          "reason": "Missing evidence from a requested company.",
+          "blocked_draft_metrics": {
+            "faithfulness": 0.0,
+            "answer_relevancy": 0.833061,
+            "statements": 2,
+            "supported": 0
+          }
+        }
+      ],
+      "outcomes": {
+        "answered": 0,
+        "abstained": 0,
+        "withheld": 10,
+        "error": 0
+      },
+      "blocked_drafts": {
+        "count": 5,
+        "scored": 5,
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.879157
+      }
+    }
+  }
+}

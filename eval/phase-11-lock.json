@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "dense": "d35fa822871eaa1e2499e925e7be80827fb84869b93167a4f409e0e9dc303c0e",
+    "fixed-bm25": "298f0657a5d192f6dbfaeee0686227db2420b4bd6c44902fc5ca4e2215b9c254",
+    "fixed-hybrid": "7db655ecbb560e65504a75bfee68aaa41ca4e1428cfa5350bac84c12dc4d524f",
+    "fixed-rerank": "60e611a42734880c780837aefd23935746b1f49be546e65b7b18ff9c8721d34d",
+    "structured": "dfeb450b88956a739ff68cd01d68d5700ce7b3b0c3e6ba69bc4c2e0453eb004c",
+    "structured-bm25": "5c6cf2cd4d3495879cd0b6a9e69751dff643fc6dc28ee34f2dac4d38e9a794e7",
+    "structured-hybrid": "7eb0703bebaf7f4cfbdc8b97ba4c6a4a4c5ea9a4d53218e0f4aefe062c04c08c",
+    "structured-rerank": "8a71fdbb70bf2d4efbe93d27ea5a65ec7664969dc57442d41504ca36e517d3d9"
+  },
+  "generation": "structured-hybrid",
+  "k": 5,
+  "models": [
+    "mistral:latest",
+    "llama3:latest"
+  ],
+  "judge": "qwen3:8b",
+  "strictness": 1,
+  "prompt_hash": "541d7b6f3e3f2b680ca352d92bffbdef78c0ec8836ba9bea95d23d853271a639",
+  "verifier": {
+    "model": "cross-encoder/nli-deberta-v3-xsmall",
+    "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "files": {
+      "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+      "onnx/model_quint8_avx2.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337"
+    }
+  },
+  "threshold": 0.75,
+  "files": {
+    "eval/dev.jsonl": "d08213d009012719e9724698304ecb7356409a8ceff4ee367ef9acf2d48c1102",
+    "eval/test.jsonl": "453e42f93053416c3e069170ef8ec6534402aa08e9ef192162f5ed52aa00c4d1",
+    "eval/abstain.jsonl": "4b823821c8c0d5224f35fb83cf6244d8a65d5cbcb7a236e7db42c4a94f087262",
+    "data/manifest.json": "811e03aec7dcde22d2eac6e6e89c9186422da17b03bcde651ab24cbb323bb6b6",
+    "finlens/ask.py": "b54d7fe3948d9ea2b44301c73547b47ca4787127ed434dd7f527d1682bc3c87c",
+    "finlens/providers.py": "2c7b7bb8bc65f6991ee2fb45d6670b96ab79a4a647fa091d931e43fc5c41ddf8",
+    "finlens/verification.py": "5fd6273cd4463fdc5d8f472ec58fad1e1724f334e7edec09439fa3ca834f04bd",
+    "finlens/hybrid.py": "8be8528b3fbc53a1225cfe6e9862380b58f7411c517f726d2ca42b61df3c3436",
+    "finlens/structured.py": "469a2daf9847ec6260293238a10c1ccce52a260d499b451e7767f8036c1b878e",
+    "finlens/rerank.py": "ce9a5f7b6b0bf7ab727b22d80df66d0d05e8da31915befa3db1e7d3437a22bd7",
+    "finlens/dense.py": "717f2bbb79b70726b756da07d2498c940d0337f9a1084ed82f274199de5cdf85",
+    "finlens/baseline.py": "41b637e3aa793f3bcdd19bd3c9c6f6c3eef620acbeefc4d697e87161914ffc73"
+  },
+  "ollama": {
+    "mistral:latest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "llama3:latest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  }
+}

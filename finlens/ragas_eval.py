@@ -25,6 +25,13 @@ def file_hash(path):
     return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def phase11_source(path):
+    """The original verification implementation moved intact after the test run."""
+    if path == "finlens/verification.py":
+        return ROOT / "finlens/verification_v1.py"
+    return ROOT / path
+
+
 def labels(split):
     path = ROOT / "eval" / f"{split}.jsonl"
     return [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()]

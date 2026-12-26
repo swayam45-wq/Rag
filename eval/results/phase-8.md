@@ -41,4 +41,4 @@ Citation scores apply the same ID metrics to the distinct pages cited by verifie
 
 An abstention includes a recognized statement of insufficient evidence. A withheld answer means the application's checks blocked the response. Neither model declined every unsupported question on its own.
 
-This pilot is too small to rank models. The local model tags can change, and fresh generations may differ. No hosted GPT or Claude requests or LLM-based Ragas judging were used. The ten held-out questions remain unused. See the [reproduction instructions](../../README.md#phase-8--offline-ragas-evaluation).
+This pilot is too small to rank models. The local model tags can change, and fresh generations may differ. No hosted GPT or Claude requests or LLM-based Ragas judging were used in this pilot. The ten held-out questions were reserved for [Phase 11](phase-11.md). See the [reproduction instructions](../../README.md#phase-8--offline-ragas-evaluation).

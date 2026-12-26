@@ -2,7 +2,8 @@ import unittest
 from unittest.mock import Mock, patch
 
 from finlens.ask import assess
-from finlens.verification import THRESHOLD, VerifierError, Withheld, focused_passage, pdf_passage, verify
+from finlens.verification import (THRESHOLD, VerifierError, Withheld, focused_passage,
+                                   original_verification, pdf_passage, verify)
 
 
 def source(ref=1, company="Apple", passage="Products gross margin was 37.2%."):
@@ -19,6 +20,47 @@ def check(question, claims, sources, model=lambda p, c: 0.99):
 
 
 class GroundingTests(unittest.TestCase):
+    def test_focus_keeps_legal_names_dates_and_decimal_amounts(self):
+        sentence = ('On June 5, 2024, we acquired Example, Inc. ("Example") '
+                    'for $10.5 million in cash.')
+        passage = 'Note 4. Business combinations. Example, Inc. ' + sentence + ' Other matters follow.'
+        text = "Apple acquired Example on June 5, 2024 for $10.5 million."
+        model = Mock(return_value=0.93)
+        check("What did Apple pay for Example?", [claim(text)], [source(passage=passage)], model)
+        model.assert_called_once_with("Apple FY2024 report\n" + sentence, text)
+
+    def test_only_adjacent_unambiguous_sentences_are_used(self):
+        text = "Revenue reached $12 million in 2024 and growth was 7%."
+        detail = "Revenue reached $12 million in 2024. Growth was 7%."
+        self.assertEqual(focused_passage(text, source(), "Background. " + detail), detail)
+        for passage in [detail + " " + detail,
+                        "Background. Revenue reached $12 million in 2024. Other metrics. Growth was 7%.",
+                        "2023 2024\nRevenue by year. " + detail]:
+            self.assertEqual(focused_passage(text, source(), passage), passage)
+
+    def test_frozen_evaluation_and_live_verification_are_independent(self):
+        sentence = "Sales rose 12% in 2024."
+        passage = "Background. " + sentence + " Outlook was revised."
+        model = Mock(return_value=0.97)
+        def run():
+            check("How did sales change?", [claim(sentence)], [source(passage=passage)], model)
+            return model.call_args.args[0]
+        with original_verification():
+            self.assertTrue(run().endswith(passage))
+        self.assertEqual(run(), "Apple FY2024 report\n" + sentence)
+
+    def test_weak_focused_support_does_not_trigger_more_attempts(self):
+        model = Mock(side_effect=[0.1, 0.99])
+        with self.assertRaises(Withheld):
+            check("How did sales change?", [claim("Sales rose 12%.")],
+                  [source(passage="Background. Sales fell 12%. Other figures follow.")], model)
+        self.assertEqual(model.call_count, 1)
+
+    def test_focus_cannot_borrow_scale_from_another_fact(self):
+        with self.assertRaises(Withheld):
+            check("What were sales?", [claim("Sales were $15 billion.")],
+                  [source(passage="Sales were $15 million. Assets were $15 billion.")])
+
     def test_focus_requires_unique_supporting_sentence(self):
         text = "X2 improved by 30% compared with X1."
         detail = "We measured X2 at 30% above X1."

@@ -56,7 +56,7 @@ def prepare(row):
     return inputs
 
 
-def collect(rows, models):
+def collect(rows, models, *, origin="phase-8"):
     RUNS.mkdir(parents=True, exist_ok=True)
     inputs = [prepare(row) for row in rows]
     failures = []
@@ -88,7 +88,7 @@ def collect(rows, models):
                 except ProviderError as error:
                     record["error"] = str(error)
                     failures.append(f"{key} {model}: {error}")
-                record.update(seconds=round(perf_counter() - start, 2), origin="phase-8")
+                record.update(seconds=round(perf_counter() - start, 2), origin=origin)
             temp = dest.with_suffix(".tmp")
             temp.write_text(json.dumps(record), encoding="utf8")
             temp.replace(dest)
@@ -112,6 +112,8 @@ def prepare_score(row, sample, model, record):
         result["raw"] = "invalid"
     response = assess(row["question"], content, sample["sources"])
     result["status"] = response["status"]
+    if record["origin"] == "phase-11" and response.get("reason"):
+        result["reason"] = response["reason"]
     if response["status"] == "answered":
         claims = response["claims"]
         text = " ".join(c["text"] for c in claims)

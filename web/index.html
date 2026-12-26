@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>FinLens · Financial research</title>
+  <meta name="description" content="Ask questions about annual reports, compare answers and check each citation in its filing.">
+  <meta property="og:title" content="FinLens · Financial research">
+  <meta property="og:description" content="Explore company filings with page-level citations.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/ui/assets/finlens.svg">
+  <link rel="preload" href="/ui/assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/ui/style.css">
+  <script type="module" src="/ui/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to workspace</a>
+  <button id="shade" aria-label="Close navigation" tabindex="-1"></button>
+  <aside id="sidebar" aria-label="Workspace navigation">
+    <div class="brand"><img src="/ui/assets/finlens.svg" alt="" width="32" height="32">FinLens
+      <button data-action="closeNav" class="icon mobile" aria-label="Close navigation" data-icon="x"></button>
+    </div>
+    <nav>
+      <button class="new" data-action="new" data-icon="plus">New chat <kbd>Ctrl K</kbd></button>
+      <button data-action="chat" data-icon="messages-square" class="current">Research chat</button>
+      <button data-action="library" data-icon="library">Filing library <span id="count" class="count"></span></button>
+      <button data-action="metrics" data-icon="chart-no-axes-column">Evaluation results</button>
+    </nav>
+    <div class="sideScroll">
+      <div class="group">Companies</div>
+      <div id="companies"></div>
+      <div id="recent"></div>
+    </div>
+    <button class="status" data-action="settings">
+      <span class="statusLight"></span><span id="system">Checking system</span>
+      <span data-icon="settings" class="gear"></span>
+    </button>
+  </aside>
+  <div id="workspace">
+    <header>
+      <button class="icon" id="menu" aria-label="Toggle navigation" aria-controls="sidebar" data-action="toggleNav" data-icon="panel-left"></button>
+      <span class="mobileBrand"><img alt="" src="/ui/assets/finlens.svg" width="22" height="22">FinLens</span>
+      <span id="pageName">Research chat</span>
+      <button data-action="compare" id="compare" data-icon="columns-2" aria-pressed="false" aria-label="Compare models">Compare models</button>
+      <button class="icon" data-action="help" aria-label="Help" title="Help" data-icon="circle-help"></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="chat" class="ts-inline">
+        <div id="intro" data-enter>
+          <canvas id="skyline" width="1600" height="603" aria-hidden="true"></canvas>
+          <h1><label for="question">Research company filings</label></h1>
+          <p id="summary">Ask a question and check the answer on the original page.</p>
+        </div>
+        <div id="thread" aria-live="polite" hidden></div>
+        <form id="compose">
+          <textarea id="question" rows="2" aria-label="Ask about company filings" placeholder="Ask about earnings, growth, risks, or strategy…" maxlength="2000" required></textarea>
+          <div class="tools">
+            <button type="button" data-action="models" id="modelButton"></button>
+            <button type="button" data-action="scope" id="scopeButton"></button>
+            <button id="send" type="submit" disabled><span>Ask</span><span data-icon="arrow-up"></span></button>
+          </div>
+        </form>
+        <div id="suggestions">
+          <div class="sectionTitle"><h2>Questions to try</h2>
+            <button title="Show other questions" data-action="shuffle" data-icon="refresh-cw">More questions</button>
+          </div>
+          <div id="examples"></div>
+        </div>
+        <small class="footnote">Answers can miss details. Check the cited pages before using a figure.</small>
+      </section>
+      <section id="page" hidden></section>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -50,6 +50,10 @@ def model_path(name, fetch, *, folder="bge", model=MODEL, revision=REVISION, fil
     return str(path)
 
 
+class InvalidQuestion(ValueError):
+    """The question cannot be represented by the local encoder."""
+
+
 class Encoder:
     def __init__(self, fetch=False):
         self.tokenizer = Tokenizer.from_file(model_path("tokenizer.json", fetch))
@@ -71,7 +75,7 @@ class Encoder:
     def query(self, question):
         ids = self.tokenizer.encode(PREFIX + question).ids
         if len(ids) > 512 or not question.strip():
-            raise ValueError("Supply a nonempty question fitting the 512-token model limit")
+            raise InvalidQuestion("Supply a nonempty question fitting the 512-token model limit")
         return self.embed([ids])[0].tolist()
 
 

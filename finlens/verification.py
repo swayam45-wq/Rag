@@ -1,188 +1,97 @@
-"""Check the original PDF, financial scope and local textual entailment before display."""
-from functools import lru_cache, partial
-from hashlib import sha256
-import json
+"""Verify claims against a narrow, unambiguous span of the original PDF passage."""
+from contextlib import contextmanager
+from contextvars import ContextVar
 import re
 
-import numpy as np
-import onnxruntime as ort
-import pymupdf
-from tokenizers import Tokenizer
-
-from .dense import MANIFEST, ROOT, model_path
-from .structured import structured_chunks
-
-WEIGHTS = "onnx/model_quint8_avx2.onnx"
-MODEL = dict(
-    model="cross-encoder/nli-deberta-v3-xsmall",
-    revision="a150876415327c80daeff35ca6f68f5ed8cf5c24",
-    files={
-        "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
-        WEIGHTS: "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337",
-    },
+from . import verification_v1 as original
+from .verification_v1 import (
+    MODEL, PDF_LOCK, REPORTS, THRESHOLD, Entailment, VerifierError, Withheld,
+    anchors, check_scope, local_model, named_terms, pdf_passage, words,
 )
-THRESHOLD = 0.75
-REPORTS = {r["file"]: r for r in json.loads(MANIFEST.read_text(encoding="utf8"))}
-ISSUERS = {r["company"].lower() for r in REPORTS.values()}
+
+_original = ContextVar("phase11_verification", default=False)
 
 
-class Withheld(ValueError):
-    """The model responded, but the evidence did not pass verification."""
-
-
-class VerifierError(RuntimeError):
-    """Verification could not run. Never convert this to a successful abstention."""
-
-
-@lru_cache(maxsize=1)
-def bge_tokenizer():
-    return Tokenizer.from_file(model_path("tokenizer.json", False))
-
-
-def pdf_passage(source):
-    """Recreate this page's indexed passages from a checksum-verified PDF."""
-    doc = REPORTS.get(source["file"])
-    if not doc or any(source[k] != doc[k] for k in ("company", "fiscal_year")):
-        raise Withheld("Unrecognized filing metadata.")
-    number = source["page"]
-    if type(number) is not int or not 1 <= number <= doc["pages"]:
-        raise Withheld("Invalid PDF page.")
-    data = (ROOT / "data/raw" / doc["file"]).read_bytes()
-    if sha256(data).hexdigest() != doc["sha256"]:
-        raise VerifierError("The local PDF differs from its manifest. Check the dataset.")
-    with pymupdf.open(stream=data, filetype="pdf") as pdf:
-        page = pdf[number - 1].get_text(sort=True)
-    for _, chunk in structured_chunks(bge_tokenizer(), page, doc["id"], number):
-        if (source["passage"] == " ".join(chunk["text"].split())
-                and source.get("section") == chunk.get("section")):
-            return chunk["text"]
-    raise Withheld("The indexed passage could not be traced to its PDF page.")
-
-
-class Entailment:
-    def __init__(self, fetch=False):
-        path = partial(model_path, fetch=fetch, folder="nli", **MODEL)
-        self.tokenizer = Tokenizer.from_file(path("tokenizer.json"))
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = 2
-        self.session = ort.InferenceSession(path(WEIGHTS), options, providers=["CPUExecutionProvider"])
-
-    def __call__(self, premise, claim):
-        encoded = self.tokenizer.encode(premise, claim)
-        if len(encoded.ids) > 512:
-            raise Withheld("Evidence pair exceeds the verifier context.")
-        inputs = dict(input_ids=np.array([encoded.ids], dtype=np.int64),
-                      attention_mask=np.array([encoded.attention_mask], dtype=np.int64))
-        logits = self.session.run(["logits"], inputs)[0][0]
-        if logits.shape != (3,) or not np.isfinite(logits).all():
-            raise VerifierError("Invalid verifier output.")
-        # Published label order: contradiction, entailment, neutral.
-        scores = np.exp(logits.astype(float) - logits.max())
-        return float(scores[1] / scores.sum())
-
-
-@lru_cache(maxsize=1)
-def local_model():
+@contextmanager
+def original_verification():
+    """Keep frozen benchmark replay isolated from concurrent application requests."""
+    token = _original.set(True)
     try:
-        return Entailment()
-    except Exception as exc:
-        raise VerifierError("Run python -m finlens.verification to prepare the local verifier.") from exc
+        yield
+    finally:
+        _original.reset(token)
 
 
-def words(text):
-    return set(re.findall(r"[a-z0-9]+", text.casefold()))
-
-
-def anchors(text):
-    """Literal numbers, percentages and alphanumeric product codes, ignoring comma grouping."""
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.casefold())
-    text = re.sub(r"\bfy\s*(?=\d{4}\b)", "", text)
-    text = re.sub(r"(?<=\d)\s+%", "%", text)
-    return set(re.findall(r"\b[a-z]*\d+[a-z0-9]*(?:\.\d+)?%?", text))
+# Avoid breaking decimals, initials, and legal names such as Acme, Inc. (Acme).
+_BOUNDARY = re.compile(
+    r"(?:(?<!\bInc\.)(?<!\bCorp\.)(?<!\bLtd\.)(?<!\b[A-Z]\.)(?<!\bNo\.)"
+    r"(?<=[.!?])\s+(?=[A-Z0-9$“\"(•])|(?<=\.)\s+(?=On\b))", re.ASCII
+)
+# Units must be checked against the matching fact, not used as a reason to
+# extend the span into an unrelated sentence with the same number.
+_STOP = set("about according also and are for from has have its more our than that the their "
+            "this through total was were which with year fiscal report reported "
+            "thousand million billion trillion".split())
 
 
 def focused_passage(text, source, passage):
-    required = anchors(text) - {str(source["fiscal_year"])}
-    if not (any(a[0].isalpha() for a in required) and any(a[0].isdigit() for a in required)):
+    """Choose evidence by words and anchors before NLI, never by the highest NLI score."""
+    sentences = _BOUNDARY.split(passage)
+    if len(sentences) < 2:
         return passage
-    matches = [s for s in re.split(r"(?<=[.!?])\s+", passage) if required <= anchors(s)]
-    return matches[0] if len(matches) == 1 else passage
+    company = source["company"].casefold()
+    year = str(source["fiscal_year"])
+    required = anchors(text)
+    if re.search(rf"\bFY\s*{year}\b", text, re.I) and year not in anchors(passage):
+        required.discard(year)
+    names = named_terms(text) - {company}
+    shared = {w for w in words(text) & words(passage)
+              if w.isalpha() and len(w) >= 3 and w not in _STOP and w != company}
+    # No numerical or identifying detail means context is especially important.
+    if not (required or names) or not (shared or names):
+        return passage
 
-
-def named_terms(text):
-    """Conservatively retain capitalized names, product codes and mixed-case terms."""
-    tokens = re.findall(r"[A-Za-z][A-Za-z0-9]*", text)
-    ignore = {"i", "fy", "pdf", "in", "of", "and", "for", "the", "to", "a", "an",
-              "its", "according", "what", "which", "how", "who", "when", "why", "where",
-              "was", "were", "did", "is", "are", "on", "at", "from", "during", "by",
-              "it", "as", "their", "this", "that", "both", "while", "versus", "compared"}
-    return {word.lower() for i, word in enumerate(tokens)
-            if (any(c.isupper() or c.isdigit() for c in word[1:]) or (i and word[0].isupper()))
-            and not re.fullmatch(r"FY\d{4}", word, re.I)
-            and word.lower() not in ignore and len(word) > 1}
-
-
-def scales(text):
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.lower())
-    return set(re.findall(r"\b(\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion)\b", text))
-
-
-def negatives(text):
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
-    return set(re.findall(r"(?:[-−]|\()\s*\$?\s*(\d+(?:\.\d+)?)(?![\d.])", text))
-
-
-def check_scope(text, source, passage):
-    company = source["company"].lower()
-    if (words(text) & ISSUERS) - {company}:
-        raise Withheld("The claim names a different issuer.")
-    if named_terms(text) - words(passage) - {company}:
-        raise Withheld("A named subject is missing from the passage.")
-    if not scales(text) <= scales(passage):
-        raise Withheld("The amount and scale do not match the passage.")
-    if not negatives(text) <= negatives(passage):
-        raise Withheld("The negative amount is unsupported.")
-    for year in re.findall(r"\bFY\s*(\d{4})\b", text, re.I):
-        if int(year) != source["fiscal_year"] and year not in words(passage):
-            raise Withheld("The fiscal year is unsupported.")
+    # Preserve every matching content word, amount, date and subject. Do not
+    # splice nonadjacent sentences or break up the headings and rows of tables.
+    if re.search(r"(?m)^\s*(?:\d{4}\s+){2}", passage):
+        return passage
+    for size in (1, 2):
+        matches = []
+        for i in range(len(sentences) - size + 1):
+            segment = " ".join(sentences[i:i + size])
+            if (required <= anchors(segment) and (names | shared) <= words(segment)):
+                matches.append(segment)
+        if matches:
+            if len(matches) != 1:
+                return passage
+            candidate = matches[0]
+            # Only narrow when the same issuer, scale, sign and date checks still pass.
+            check_scope(text, source, candidate)
+            return candidate
+    return passage
 
 
 def verify(question, claims, sources, *, entail=None, read_page=pdf_passage):
-    """Validate every claim, then check coverage across the complete answer."""
-    if not claims:
-        return []
-    lookup = {s["id"]: s for s in sources}
-    cited = {claim["source"] for claim in claims}
-    companies = {lookup[ref]["company"].lower() for ref in cited}
-    if not (words(question) & ISSUERS) <= companies:
-        raise Withheld("Missing evidence from a requested company.")
-    years = set(re.findall(r"\bFY\s*(\d{4})\b", question, re.I))
-    if years and any(str(lookup[ref]["fiscal_year"]) not in years for ref in cited):
-        raise Withheld("A cited filing is outside the requested fiscal years.")
-    passages = {ref: read_page(lookup[ref]) for ref in cited}
-    available = set(companies)
-    for ref, passage in passages.items():
-        available.update(words(passage))
-        available.add(str(lookup[ref]["fiscal_year"]))
-    if (named_terms(question) | years) - available:
-        raise Withheld("The passages do not cover all requested names or periods.")
+    """Reuse the established PDF, scope, coverage and all-claims checks."""
+    if _original.get():
+        return original.verify(question, claims, sources, entail=entail, read_page=read_page)
 
-    checked = []
-    for claim in claims:
-        source = lookup[claim["source"]]
-        passage = focused_passage(claim["text"], source, passages[claim["source"]])
-        check_scope(claim["text"], source, passage)
-        premise = f"{source['company']} FY{source['fiscal_year']} report\n{passage}"
-        try:
-            confidence = (entail or local_model())(premise, claim["text"])
-        except Withheld:
-            raise
-        except Exception as exc:
-            raise VerifierError("Unable to check claim support. Run python -m finlens.verification.") from exc
-        if not THRESHOLD <= confidence <= 1:
-            raise Withheld("The verifier found insufficient support for a claim.")
-        checked.append(dict(claim, entailment=round(confidence, 4)))
-    return checked
+    filings = {f"{s['company']} FY{s['fiscal_year']} report": s for s in sources}
+
+    def score(premise, text):
+        header, _, passage = premise.partition("\n")
+        source = filings[header]
+        span = focused_passage(text, source, passage)
+        if span != passage:
+            # The filing date is metadata. Avoid duplicating it as an event
+            # date when the claim and the supporting text already give a year.
+            if re.search(r"\bFY\s*\d{4}\b", text, re.I) and str(source["fiscal_year"]) in anchors(span):
+                header = f"{source['company']} reported:"
+            span = span.replace("’", "'")
+            text = text.replace("’", "'")
+        return (entail or local_model())(f"{header}\n{span}", text)
+
+    return original.verify(question, claims, sources, entail=score, read_page=read_page)
 
 
 if __name__ == "__main__":
