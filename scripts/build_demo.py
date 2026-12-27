@@ -1,6 +1,7 @@
 """Build an isolated, static FinLens search demo from the verified public filings."""
 import base64
 from collections import Counter
+from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ OUT = ROOT / ".local" / "finlens-filings"
 WEB = ROOT / "web"
 FILES = ("app.js", "reader.js", "evidence.js", "skyline.js", "ui.js", "style.css",
          "browser.js", "search-worker.js", "browser-models.js", "model-worker.js", "draft.js",
-         "landing.css", "landing.js", "samples.json")
+         "landing.css", "landing.js", "samples.json", "revenue.json")
 WEBLLM = {
     "webllm.js": ("lib/index.js", "2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5"),
     "webllm-LICENSE.txt": ("LICENSE", "87935f332472db09253871326ef23d5d6a45f4fd2e6c96772f72052866dfab0d"),
@@ -65,10 +66,41 @@ def vectors(pages):
     return dict(dim=DIM, terms=words, wordVectors=pack(basis), pageVectors=pack(x @ basis))
 
 
+def revenue_links(docs, pages):
+    """Check all three statement values before calculating historical YoY changes."""
+    table = json.loads((WEB / "revenue.json").read_text("utf8"))
+    offsets, start = {}, 0
+    for doc in docs:
+        offsets[doc["id"]] = (start, doc["company"])
+        start += doc["pages"]
+    for row in table:
+        offset, company = offsets[row["id"]]
+        symbol = row["id"].split("-")[0]
+        page = pages[offset + row["page"] - 1]
+        years = re.findall(r"\b202[234]\b", page)[:3]
+        numbers = [int(x.replace(",", "")) for x in re.findall(r"[\d,]+", row["row"])]
+        by_year = dict(zip(years, numbers))
+        if (len(set(years)) != 3 or len(numbers) != 3 or row["row"] not in " ".join(page.split()) or
+                [by_year.get(str(y)) for y in range(2022, 2025)] != row["millions"]):
+            raise ValueError(f"Check revenue statement for {symbol}")
+        values = []
+        for year in [2024, 2023]:
+            amount, previous = by_year[str(year)], by_year[str(year-1)]
+            change = 100 * (amount / previous - 1)
+            direction = "up" if change >= 0 else "down"
+            hidden = "" if year == 2024 else " hidden"
+            billions = (Decimal(amount) / 1000).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            values.append(f'<span data-year="{year}"{hidden}>${billions}B'
+                          f'<small class="{direction}">{change:+.2f}%</small></span>')
+        yield (f'<a href="/app#revenue={row["id"]}" data-symbol="{symbol}" data-company="{company}" '
+               f'data-page="{row["page"]}"><strong><img src="/ui/assets/{company}.svg" '
+               f'width="20" height="20" alt="{company}">{symbol}</strong>{"".join(values)}</a>')
+
+
 def landing(docs, pages):
     html = (WEB / "landing.html").read_text("utf8")
     samples = json.loads((WEB / "samples.json").read_text("utf8"))
-    choices, logos, shelf, bars = [], [], [], []
+    choices, shelf, bars = [], [], []
     for sample in samples:
         offset = 0
         for doc in docs:
@@ -83,7 +115,6 @@ def landing(docs, pages):
         choices.append(f'<button aria-pressed="false">{doc["company"]}</button>')
     for company in ("Apple", "Microsoft", "Amazon", "Alphabet", "NVIDIA"):
         mark = f'<img width="28" height="28" src="/ui/assets/{company}.svg" alt="">{company}'
-        logos.append(f'<a href="/app#company={company}">{mark}</a>')
         years = ''.join(f'<a href="/app#read={d["id"]}" aria-label="Open {company} FY{d["fiscal_year"]}">'
                         f'{d["fiscal_year"]}</a>' for d in docs if d["company"] == company)
         shelf.append(f'<div><strong>{mark}</strong>{years}</div>')
@@ -92,7 +123,7 @@ def landing(docs, pages):
         count = test["retrieval"]["structured-"+mode]["overall"]["all_at_5"]["count"]
         bars.append(f'<div>{label}<b>{count} / {test["questions"]}</b></div>'
                     f'<meter min="0" max="{test["questions"]}" value="{count}" aria-label="{label}"></meter>')
-    for tag, rows in [("choices",choices), ("companies",logos), ("shelf",shelf), ("metrics",bars)]:
+    for tag, rows in [("choices",choices), ("companies",revenue_links(docs,pages)), ("shelf",shelf), ("metrics",bars)]:
         html = html.replace(f"<!-- {tag} -->", "".join(rows))
     html = re.sub(r"\{([a-z-]+)\}", r'<svg class="icon" aria-hidden="true"><use href="/ui/assets/icons.svg#\1"/></svg>', html)
     return html.replace("<!-- harbor -->", illustrate((WEB / "harbor.svg").read_text("utf8")))

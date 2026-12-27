@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FinLens · Search annual reports with page citations</title>
   <meta name="description" content="Search 1,587 pages of company filings. Get a draft answer in your browser and check the figures on the original page.">
-  <meta name="theme-color" content="#f5fbf7">
+  <meta name="theme-color" content="#090f17">
   <meta property="og:title" content="FinLens · Financial answers, backed by filings">
   <meta property="og:description" content="Search 15 annual reports and follow the numbers back to their source.">
   <meta property="og:image" content="https://finlens-filings.vercel.app/ui/assets/finlens-share.png">
@@ -32,7 +32,12 @@
   </header>
   <main id="main">
     <section class="hero ts-window">
-      <div class="harbor"><!-- harbor --></div>
+      <div class="harbor" aria-hidden="true"><!-- harbor --></div>
+      <div class="markets" aria-hidden="true" title="Illustrative candlestick chart">
+        <canvas width="3200" height="1640"></canvas>
+        <div class="beacon"></div>
+        <div class="crosshair"></div>
+      </div>
       <div class="wrap intro">
         <h1 class="ts-title">Financial answers,<br><span>backed by filings.</span></h1>
         <p>Search 1,587 pages of annual reports, ask questions, and trace each answer to the original page.</p>
@@ -43,10 +48,14 @@
       </div>
       <button id="motion" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
     </section>
-    <div class="strip wrap">
-      <span>Explore filings from</span>
-      <!-- companies -->
-    </div>
+    <figure class="quotes" data-picture aria-labelledby="quoteTitle">
+      <div class="wrap tape">
+        <figcaption id="quoteTitle">Revenue <span title="Year-over-year change">YoY</span>
+          <select id="fiscal" aria-label="Revenue fiscal year"><option>FY2024</option><option>FY2023</option></select>
+        </figcaption>
+        <div class="strip" aria-live="polite"><!-- companies --></div>
+      </div>
+    </figure>
     <section class="demo wrap block" id="how">
       <div class="explain">
         <h2>How it works</h2>

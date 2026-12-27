@@ -1,14 +1,30 @@
+import {drawMarket} from './skyline.js';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const hero = $('.hero');
-// Keep the skyline fixed so the bridge and waterline stay aligned.
-hero.addEventListener('pointermove',e=>{
+drawMarket($('.markets canvas'));
+const chart = $('.markets'), pointer = $('.crosshair');
+chart.addEventListener('pointermove',e=>{
   if (e.pointerType!=='mouse' || motion.matches || document.body.classList.contains('paused')) return;
-  const dx = e.clientX/innerWidth-.5, dy = e.clientY/innerHeight-.5;
-  $('.sunrise').style.translate = (dx*18)+'px '+(dy*13)+'px';
-  $('.wind').style.translate = (dx*-36)+'px '+(dy*-8)+'px';
+  const bounds = chart.getBoundingClientRect();
+  pointer.style.left = (e.clientX-bounds.x)+'px';
+  pointer.style.top = ((e.clientY-bounds.y)/bounds.height*100)+'%';
 });
+const fiscal = $('#fiscal');
+function setYear() {
+  const year = fiscal.value.slice(-4);
+  for (const link of all('.strip a')) {
+    const values = link.querySelectorAll('[data-year]');
+    values.forEach(v=>v.hidden=v.dataset.year!==year);
+    link.title = link.dataset.company+' · '+fiscal.value+' revenue and year-over-year change. Open the FY2024 report on page '+link.dataset.page+'.';
+    const value = link.querySelector('[data-year]:not([hidden])');
+    const amount = value.firstChild.textContent.slice(1,-1);
+    link.setAttribute('aria-label',link.dataset.company+' '+fiscal.value+' revenue, '+amount+' billion dollars, '+value.lastChild.textContent+' year over year. Open page '+link.dataset.page+' of the FY2024 report.');
+    link.href='/app#revenue='+link.dataset.symbol+'-'+year;
+  }
+}
+fiscal.onchange = setYear;
+setYear();
 const pause = $('#motion');
 pause.onclick = () => {
   const frozen = document.body.classList.toggle('paused');

@@ -8,6 +8,8 @@ FinLens searches 1,587 pages of annual reports from Apple, Amazon, Alphabet, Mic
 
 ## Phase 13 · Guided walkthrough
 
+The revenue ticker shows annual revenue in billions of US dollars and year-over-year growth for FY2023 or FY2024. Select a ticker to open the highlighted statement in the company’s FY2024 report. Each statement includes FY2022–FY2024, so the build checks all three amounts before computing the changes. The candlestick art is illustrative. FinLens does not stream stock prices.
+
 The [landing page](https://finlens-filings.vercel.app/) follows three sample questions from a filing search to the original source page. **See how it works** plays a short walkthrough. Choose Apple, Microsoft or NVIDIA to switch examples. **Try in app** runs the selected search against the filing. The build checks each sample quotation against the extracted page.
 
 Open the [research app](https://finlens-filings.vercel.app/app) directly to skip the introduction. You can also go straight to the [filing library](https://finlens-filings.vercel.app/app#library), [model picker](https://finlens-filings.vercel.app/app#models) or [evaluation](https://finlens-filings.vercel.app/app#metrics).

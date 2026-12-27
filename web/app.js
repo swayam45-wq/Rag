@@ -1,7 +1,7 @@
 import { $, esc, logo, icon, button, dialog, modal, notify, request, browserEdition } from './ui.js';
 import { preview, movePage, zoomPage, evaluations } from './reader.js';
 import { evidenceRows, modelAnswer, copyText, reference } from './evidence.js';
-import { drawSkyline } from './skyline.js';
+import { drawMarket } from './skyline.js';
 
 const examples = [
   ['Apple', 'What share of Apple’s FY2022 sales came from direct channels?'],
@@ -39,7 +39,7 @@ const range = data => {
 
 for (const el of document.querySelectorAll('[data-icon]'))
   el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
-drawSkyline($('#skyline'));
+drawMarket($('#skyline'),true);
 if (browserEdition) {
   for (const brand of document.querySelectorAll('.brand,.mobileBrand')) {
     const home = document.createElement('a');
@@ -496,6 +496,15 @@ async function openLandingLink() {
   if (params.has('library')) return library();
   if (params.has('metrics')) return actions.metrics();
   if (params.has('models')) return chooseModels();
+  if (params.has('revenue')) {
+    try {
+      const rows = await (await fetch('/ui/revenue.json')).json();
+      const symbol = params.get('revenue').split('-')[0];
+      const row = rows.find(r=> r.id === symbol+'-2024');
+      if (row) return preview(doc(row.id),{page:row.page,passage:row.row});
+    } catch { notify('Could not load the revenue table. Try the filing library.'); }
+    return;
+  }
   if (!params.has('source') && !params.has('example')) return;
   try {
     const samples = await (await fetch('/ui/samples.json')).json();
